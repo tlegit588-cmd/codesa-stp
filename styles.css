@@ -519,3 +519,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .product-review p{margin:6px 0;color:#625b53;white-space:pre-wrap}
 .product-detail-status{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px}
 @media(max-width:760px){.product-detail-layout{grid-template-columns:1fr}.product-detail-image{min-height:250px}.product-detail-info{padding:20px}}
+
+/* Interactive tourism and investment campaign banners */
+.campaign-banners{padding-top:clamp(42px,6vw,76px);padding-bottom:clamp(42px,6vw,76px);background:linear-gradient(180deg,#f7faf5 0%,#fff 100%)}
+.campaign-banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.campaign-banner-card{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.campaign-banner-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.campaign-banner-actions{display:flex;flex-wrap:wrap;gap:12px;padding:18px;justify-content:center}
+.campaign-whatsapp{background:#128c45;color:#fff}
+.campaign-whatsapp:hover{background:#087536;color:#fff}
+.campaign-contact-note{text-align:center;margin:22px 0 0;color:var(--muted);font-weight:700}
+.campaign-contact-note a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.campaign-banner-grid{grid-template-columns:1fr}.campaign-banner-actions{display:grid;grid-template-columns:1fr}.campaign-banner-actions .btn{width:100%}}
