@@ -561,3 +561,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .campaign-whatsapp:hover{background:#087536;color:#fff}
 .campaign-contact-note{margin:14px 0 0;text-align:center}
 @media(max-width:760px){.campaign-hero-banner{border-radius:16px}.campaign-hero-actions{position:static;display:grid;grid-template-columns:1fr;padding:12px;border-radius:0;background:#064b28}.campaign-hero-actions .btn{width:100%;text-align:center}}
+
+/* CODEYSA-STP branded campaign composition */
+.campaign-composite{overflow:hidden;border:1px solid #dbe8dc;border-radius:26px;background:linear-gradient(135deg,#fff 0%,#f3f8f2 55%,#e5f1e7 100%);box-shadow:0 18px 48px rgba(5,65,32,.13)}
+.campaign-composite-intro{display:grid;grid-template-columns:minmax(190px,.48fr) 1fr;gap:28px;align-items:center;padding:clamp(22px,4vw,48px);border-bottom:5px solid #e5bd31}
+.campaign-composite-logo{display:block;width:min(100%,270px);height:auto;object-fit:contain}
+.campaign-eyebrow{display:inline-block;color:#a77e08;font-size:.76rem;font-weight:900;letter-spacing:.16em}
+.campaign-composite-intro h3{margin:8px 0 12px;color:#073f23;font-size:clamp(1.55rem,3vw,2.7rem);line-height:1.12}
+.campaign-composite-intro h3 strong{color:#168044}
+.campaign-composite-intro p{max-width:760px;margin:0;color:#44574a;line-height:1.7}
+.campaign-composite-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px}
+.campaign-composite-gallery figure{position:relative;min-width:0;height:clamp(150px,20vw,270px);margin:0;overflow:hidden;border-radius:16px;background:#dce8dc}
+.campaign-composite-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.campaign-composite-gallery figure:hover img{transform:scale(1.045)}
+.campaign-composite-gallery figcaption{position:absolute;right:0;bottom:0;left:0;padding:28px 12px 12px;color:#fff;font-size:.82rem;font-weight:800;background:linear-gradient(transparent,rgba(2,38,19,.88))}
+.campaign-composite-services{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px 22px;background:linear-gradient(110deg,#064522,#08733a 55%,#064522);border-top:1px solid #d6b331}
+.campaign-composite-services span{padding:9px 13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;background:rgba(255,255,255,.08);font-size:.82rem;font-weight:800}
+.campaign-live-actions{display:flex;justify-content:center;gap:14px;margin:22px 0 10px}
+.campaign-live-actions .btn{min-width:210px;text-align:center}
+.campaign-whatsapp{background:#128c45;color:#fff}
+.campaign-whatsapp:hover{background:#087536;color:#fff}
+.campaign-contact-note{margin:12px 0 0;text-align:center}
+@media(max-width:900px){.campaign-composite-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign-composite-gallery figure{height:clamp(170px,32vw,260px)}}
+@media(max-width:600px){.campaign-composite-intro{grid-template-columns:1fr;gap:16px;padding:22px}.campaign-composite-logo{width:210px}.campaign-composite-gallery{gap:8px;padding:10px}.campaign-composite-gallery figure{height:170px}.campaign-composite-gallery figcaption{font-size:.72rem;padding:24px 8px 8px}.campaign-composite-services{gap:7px;padding:14px}.campaign-composite-services span{font-size:.72rem;padding:7px 9px}.campaign-live-actions{display:grid;grid-template-columns:1fr}.campaign-live-actions .btn{width:100%}}
