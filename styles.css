@@ -551,3 +551,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .campaign-contact-note{margin:14px 0 0;text-align:left}
 @media(max-width:820px){.campaign-authentic-card{grid-template-columns:1fr}.campaign-authentic-gallery{min-height:390px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
 @media(max-width:520px){.campaign-authentic-card{padding:12px;gap:14px}.campaign-authentic-gallery{min-height:330px;gap:8px}.campaign-photo{border-radius:12px}.campaign-banner-actions{display:grid;grid-template-columns:1fr}.campaign-banner-actions .btn{width:100%}}
+
+/* Unified tourism, investment and international trade campaign banner */
+.campaign-hero-banner{position:relative;overflow:hidden;border-radius:24px;background:#eaf2eb;border:1px solid var(--line);box-shadow:var(--shadow)}
+.campaign-hero-banner>img{display:block;width:100%;height:auto;aspect-ratio:1671/941;object-fit:cover}
+.campaign-hero-actions{position:absolute;right:3%;bottom:4%;display:flex;flex-wrap:wrap;gap:12px;padding:12px;border-radius:18px;background:rgba(4,48,25,.88);backdrop-filter:blur(8px)}
+.campaign-hero-actions .btn{white-space:nowrap}
+.campaign-whatsapp{background:#128c45;color:#fff}
+.campaign-whatsapp:hover{background:#087536;color:#fff}
+.campaign-contact-note{margin:14px 0 0;text-align:center}
+@media(max-width:760px){.campaign-hero-banner{border-radius:16px}.campaign-hero-actions{position:static;display:grid;grid-template-columns:1fr;padding:12px;border-radius:0;background:#064b28}.campaign-hero-actions .btn{width:100%;text-align:center}}
