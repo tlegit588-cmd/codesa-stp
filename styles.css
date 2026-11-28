@@ -531,3 +531,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .campaign-contact-note{text-align:center;margin:22px 0 0;color:var(--muted);font-weight:700}
 .campaign-contact-note a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.campaign-banner-grid{grid-template-columns:1fr}.campaign-banner-actions{display:grid;grid-template-columns:1fr}.campaign-banner-actions .btn{width:100%}}
+
+/* Authentic-photo CODEYSA campaign feature */
+.campaign-authentic-card{display:grid;grid-template-columns:minmax(320px,.88fr) minmax(0,1.12fr);gap:28px;align-items:stretch;padding:22px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+.campaign-authentic-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,2vw,28px)}
+.campaign-brand-kicker{color:var(--navy);font-weight:950;letter-spacing:.09em;font-size:clamp(1.2rem,2vw,1.65rem)}
+.campaign-authentic-copy h3{margin:14px 0;font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.15;color:var(--ink)}
+.campaign-authentic-copy h3 em{color:var(--navy);font-style:normal}
+.campaign-authentic-copy>p{color:var(--muted);font-size:1rem;line-height:1.7}
+.campaign-service-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.campaign-service-tags span{padding:7px 11px;border-radius:999px;background:#eaf4eb;color:#07552b;font-size:.78rem;font-weight:800}
+.campaign-authentic-gallery{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:12px;min-height:460px}
+.campaign-photo{margin:0;overflow:hidden;border-radius:18px;background:#e8eee8}
+.campaign-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.campaign-photo-boat{grid-column:1;grid-row:1}
+.campaign-photo-group{grid-column:1;grid-row:2}
+.campaign-photo-waterfall{grid-column:2;grid-row:1 / span 2}
+.campaign-banner-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.campaign-contact-note{margin:14px 0 0;text-align:left}
+@media(max-width:820px){.campaign-authentic-card{grid-template-columns:1fr}.campaign-authentic-gallery{min-height:390px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
+@media(max-width:520px){.campaign-authentic-card{padding:12px;gap:14px}.campaign-authentic-gallery{min-height:330px;gap:8px}.campaign-photo{border-radius:12px}.campaign-banner-actions{display:grid;grid-template-columns:1fr}.campaign-banner-actions .btn{width:100%}}
