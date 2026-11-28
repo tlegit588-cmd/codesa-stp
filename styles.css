@@ -584,3 +584,95 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .campaign-contact-note{margin:12px 0 0;text-align:center}
 @media(max-width:900px){.campaign-composite-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign-composite-gallery figure{height:clamp(170px,32vw,260px)}}
 @media(max-width:600px){.campaign-composite-intro{grid-template-columns:1fr;gap:16px;padding:22px}.campaign-composite-logo{width:210px}.campaign-composite-gallery{gap:8px;padding:10px}.campaign-composite-gallery figure{height:170px}.campaign-composite-gallery figcaption{font-size:.72rem;padding:24px 8px 8px}.campaign-composite-services{gap:7px;padding:14px}.campaign-composite-services span{font-size:.72rem;padding:7px 9px}.campaign-live-actions{display:grid;grid-template-columns:1fr}.campaign-live-actions .btn{width:100%}}
+
+/* ===== Responsive reliability patch: phones, tablets and desktop ===== */
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+img{height:auto}
+.container{width:min(1160px,calc(100% - 32px))}
+.nav{position:relative;min-width:0;gap:12px}
+.brand{min-width:0;flex:0 1 auto}
+.brand-logo{display:block;width:46px;height:46px;max-width:46px;object-fit:contain;flex:0 0 46px}
+.brand-copy{min-width:0;line-height:1.2}
+.nav-links{min-width:0}
+.grid,.grid-2,.grid-3,.hero-grid,.split,.form-wrap,.footer-grid{min-width:0}
+.grid>* ,.grid-2>* ,.grid-3>* ,.hero-grid>* ,.split>* ,.form-wrap>* ,.footer-grid>*{min-width:0}
+button,input,select,textarea{font:inherit;max-width:100%}
+input,select,textarea{width:100%;min-width:0}
+button,.btn,.nav-cta{touch-action:manipulation}
+table{max-width:100%;border-collapse:collapse}
+pre,code{overflow-wrap:anywhere;white-space:pre-wrap}
+.card,.panel,.product-card,.supplier-card{min-width:0;overflow-wrap:anywhere}
+.home-slider{width:100%;max-width:100%;min-height:clamp(520px,72svh,680px)}
+.slide-content{width:100%;max-width:100%}
+.slide-content h1{font-size:clamp(2rem,5.5vw,4.6rem);overflow-wrap:anywhere}
+.slide-content p{max-width: min(620px,100%)}
+.market-home-promo .container{min-width:0;gap:24px}
+.campaign-composite{min-width:0}
+.campaign-composite-intro>*{min-width:0}
+.campaign-composite-gallery{min-width:0}
+.campaign-composite-gallery figure{min-width:0}
+.campaign-composite-gallery img{width:100%;height:100%;object-fit:cover}
+.campaign-live-actions{flex-wrap:wrap}
+.campaign-live-actions .btn{max-width:100%}
+footer .container{min-width:0}
+@media(max-width:1100px){
+  .nav{gap:10px}
+  .nav-links{gap:12px;font-size:.86rem}
+  .brand-copy{font-size:.9rem}
+  .brand-copy small{font-size:.55rem}
+}
+@media(max-width:900px){
+  header .nav{min-height:72px;position:relative}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:0 0 44px;margin-left:auto;font-size:1.25rem;z-index:42}
+  .nav-cta{display:none}
+  .nav-links{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:41;max-height:calc(100svh - 86px);overflow-y:auto;overscroll-behavior:contain;background:#06451f;padding:12px;border:1px solid #ffffff24;border-radius:0 0 16px 16px;box-shadow:0 16px 30px rgba(0,0,0,.22);flex-direction:column;align-items:stretch;gap:0}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;width:100%;padding:13px 12px;border-bottom:1px solid #ffffff18;font-size:1rem}
+  .nav-links a:last-child{border-bottom:0}
+  .home-slider{min-height:560px}
+  .slide-content{padding-top:92px;padding-bottom:104px}
+}
+@media(max-width:700px){
+  .container{width:calc(100% - 28px)}
+  .topbar .container{align-items:center;font-size:.75rem}
+  .brand{gap:8px}
+  .brand-logo{width:40px;height:40px;max-width:40px;flex-basis:40px}
+  .brand-copy{font-size:.82rem;letter-spacing:.02em}
+  .brand-copy small{font-size:.5rem;letter-spacing:.08em}
+  .home-slider{min-height:560px}
+  .slide-content{padding-top:84px;padding-bottom:100px}
+  .slide-content h1{font-size:clamp(2rem,9vw,3.25rem);line-height:1.05}
+  .slide-content p{font-size:1rem}
+  .slider-arrow{width:38px;height:38px;font-size:1.6rem}
+  .hero-actions{gap:9px}
+  .hero-actions .btn,.slide-content .btn{width:100%;max-width:340px}
+  .market-home-promo .container{display:flex;flex-direction:column;align-items:flex-start}
+  .footer-grid{grid-template-columns:1fr}
+  .campaign-composite-intro{grid-template-columns:1fr}
+  .campaign-composite-logo{width:min(210px,75%)}
+  .campaign-composite-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .campaign-composite-gallery figure{height:clamp(135px,42vw,190px)}
+  .campaign-composite-services{justify-content:flex-start}
+  .campaign-live-actions{display:grid;grid-template-columns:1fr}
+  .campaign-live-actions .btn{width:100%;min-width:0}
+  .section-head h2{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+  .container{width:calc(100% - 24px)}
+  .topbar .container{gap:4px;font-size:.68rem}
+  .brand-logo{width:36px;height:36px;max-width:36px;flex-basis:36px}
+  .brand-copy{font-size:.75rem}
+  .brand-copy small{font-size:.44rem}
+  .home-slider{min-height:590px}
+  .slide-content{padding-top:76px;padding-bottom:94px}
+  .slider-dots{bottom:18px}
+  .campaign-composite-gallery{gap:7px;padding:9px}
+  .campaign-composite-gallery figure{height:145px}
+  .campaign-composite-services span{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
