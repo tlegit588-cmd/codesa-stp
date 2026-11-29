@@ -83,6 +83,7 @@ body{background:var(--adm-ivory);color:var(--adm-ink)}
   <button data-view="reviews" aria-selected="false"><span>★</span> Reviews &amp; Ratings</button>
   <button data-view="orders" aria-selected="false"><span>⇄</span> Orders &amp; Shipments</button>
   <button data-view="rfqs" aria-selected="false"><span>☷</span> Buyer Enquiries</button>
+  <button data-view="whatsapp-leads" aria-selected="false"><span>☏</span> WhatsApp Leads</button>
   <button data-view="users" aria-selected="false"><span>♙</span> Customers &amp; Users</button>
   <button data-view="reports" aria-selected="false"><span>▤</span> Reports &amp; Analytics</button>
   <button data-view="audit" aria-selected="false"><span>◷</span> Audit Logs</button>
@@ -139,6 +140,10 @@ body{background:var(--adm-ivory);color:var(--adm-ink)}
   </section>
   <section id="view-audit" class="admin-panel" hidden><h2>Recent audit activity</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>Administrator</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="audit-rows"></tbody></table></div></section>
   <section id="view-rfqs" class="admin-panel" hidden><div class="admin-toolbar"><h2>Buyer sourcing requests</h2><select id="rfq-filter" class="admin-filter" aria-label="Filter sourcing requests"><option value="new">New</option><option value="in_review">In review</option><option value="contacted">Contacted</option><option value="quoted">Quoted</option><option value="closed">Closed</option><option value="all">All requests</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Request</th><th>Buyer</th><th>Destination</th><th>Submitted</th><th>Status / actions</th></tr></thead><tbody id="rfq-rows"></tbody></table></div></section>
+  <section id="view-whatsapp-leads" class="admin-panel" hidden>
+   <div class="admin-toolbar"><div><h2>WhatsApp Chat Now visitors</h2><p class="admin-muted">Visitor enquiry profiles saved when a public form is submitted and Chat Now is clicked.</p><p id="whatsapp-lead-summary" class="admin-muted">Loading lead totals…</p></div><select id="whatsapp-lead-filter" class="admin-filter" aria-label="Filter WhatsApp leads"><option value="new">New</option><option value="contacted">Contacted</option><option value="qualified">Qualified</option><option value="closed">Closed</option><option value="all">All visitors</option></select></div>
+   <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Visitor profile</th><th>Enquiry</th><th>Source</th><th>Visit time</th><th>Follow-up status</th></tr></thead><tbody id="whatsapp-lead-rows"></tbody></table></div>
+  </section>
   <section id="view-orders" class="admin-panel" hidden><div class="admin-toolbar"><h2>Marketplace orders &amp; shipments</h2><select id="order-filter" class="admin-filter" aria-label="Filter orders"><option value="all">All orders</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Order reference</th><th>Buyer</th><th>Product</th><th>Destination</th><th>Status / actions</th></tr></thead><tbody id="order-rows"></tbody></table></div></section>
  </section>
 </div></main><footer><div class="container"><div class="footer-bottom">© <span data-year></span> CODEYSA-STP · São Tomé &amp; Príncipe</div></div></footer><script src="app.js"></script><script src="admin.js"></script></body></html>
