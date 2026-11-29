@@ -71,6 +71,21 @@
 @media(max-width:700px){.carousel-stage{aspect-ratio:4/3;min-height:230px}.carousel-overlay{padding:42px 16px 16px}.carousel-arrow{width:40px;height:40px}.gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.carousel-footer{padding:11px}}
 @media(prefers-reduced-motion:reduce){.carousel-slide{transition:none}}
 
+/* Vehicle availability enquiry form */
+.availability-section{padding:clamp(34px,5vw,58px) 0;background:#f3f8f2;border-bottom:1px solid #dce8dc}
+.availability-panel{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:28px;align-items:start;padding:clamp(20px,3vw,34px);border:1px solid #dce8dc;border-radius:22px;background:#fff;box-shadow:0 14px 36px rgba(5,65,32,.08)}
+.availability-copy h2{margin:10px 0;color:#123d25;font-size:clamp(1.55rem,3vw,2.2rem)}
+.availability-copy p{color:var(--muted);line-height:1.7}
+.availability-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.availability-form label{display:grid;gap:7px;color:var(--ink);font-size:.88rem;font-weight:800}
+.availability-form input,.availability-form select,.availability-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.availability-form textarea{min-height:94px;resize:vertical}
+.availability-form .field-wide{grid-column:1/-1}
+.availability-form button{grid-column:1/-1;justify-self:start}
+.availability-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.8rem}
+@media(max-width:760px){.availability-panel{grid-template-columns:1fr;gap:18px}.availability-form{grid-template-columns:1fr}.availability-form .field-wide{grid-column:auto}.availability-form button{width:100%}}
+
+
 </style>
 </head>
 <body>
@@ -87,7 +102,7 @@
 <div class="eyebrow">Move around. Move goods. Move forward.</div>
 <h1>Tourism transport &amp; logistics support.</h1>
 <p>Explore vehicle hire enquiries for visitors and practical logistics coordination enquiries for businesses operating in or connected with São Tomé &amp; Príncipe.</p>
-<div class="service-actions"><a class="btn btn-gold" href="#vehicle-enquiries">Explore vehicle options</a><a class="btn btn-outline" href="#logistics-enquiries">Discuss logistics support</a></div>
+<div class="service-actions"><a class="btn btn-gold" href="#check-availability">Check availability</a><a class="btn btn-outline" href="#logistics-enquiries">Discuss logistics support</a></div>
 <div class="gallery-carousel" aria-roledescription="carousel" aria-label="CODEYSA-STP vehicles and logistics photographs">
 <div class="carousel-stage" id="gallery-stage">
 <article class="carousel-slide is-active" data-category="vehicles" aria-hidden="false"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" fetchpriority="high"><div class="carousel-overlay"><strong>Tourism transport</strong><span>Passenger vehicle · Grey compact SUV</span></div></article>
@@ -112,10 +127,27 @@
 </div>
 
 </div></section>
+<section class="availability-section" id="check-availability"><div class="container">
+<div class="availability-panel">
+<div class="availability-copy"><span class="pill">Vehicle hire enquiry</span><h2>Check vehicle availability.</h2><p>Share your travel dates and transport needs. Send your request directly to CODEYSA-STP on WhatsApp so the team can review your requirements and confirm availability.</p><p><strong>Note:</strong> Submitting this form is an enquiry only. Your vehicle is not booked until availability and arrangements are confirmed.</p></div>
+<form class="availability-form" data-whatsapp="2399860074">
+<label>Full name<input type="text" name="Full name" autocomplete="name" placeholder="Your full name" required minlength="2"></label>
+<label>WhatsApp / phone number<input type="tel" name="Phone" autocomplete="tel" placeholder="Include country code" required></label>
+<label>Pickup date<input type="date" name="Pickup date" required></label>
+<label>Return date<input type="date" name="Return date"></label>
+<label>Pickup location<input type="text" name="Pickup location" placeholder="Airport, hotel or town" required></label>
+<label>Destination / drop-off<input type="text" name="Destination / drop-off" placeholder="Where are you going?"></label>
+<label>Number of passengers<select name="Passengers" required><option value="">Select passengers</option><option>1</option><option>2</option><option>3–4</option><option>5–7</option><option>8 or more</option></select></label>
+<label>Preferred vehicle<select name="Preferred vehicle"><option value="">No preference</option><option>Compact car</option><option>Saloon / sedan</option><option>SUV</option><option>Minivan</option><option>Other / advise me</option></select></label>
+<label class="field-wide">Additional requirements<textarea name="Additional requirements" placeholder="Tell us about luggage, itinerary, transfer needs or other details"></textarea></label>
+<p class="availability-note">Your details will be included in a WhatsApp message to CODEYSA-STP. This is a request, not a confirmed reservation.</p>
+<button class="btn btn-gold" type="submit">Send availability request on WhatsApp ↗</button>
+</form>
+</div></div></section>
 <section class="section" id="services"><div class="container">
 <div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
 <div class="service-grid">
-<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="contact.html?service=Vehicle%20Hire">Check vehicle availability ↗</a></div></article>
+<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="#check-availability">Check vehicle availability ↓</a></div></article>
 <article class="service-card" id="logistics-enquiries"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment at a shipping terminal" loading="lazy"><div class="service-card-body"><span class="pill">Cargo &amp; operations</span><h3>Logistics service enquiries</h3><p>Discuss cargo movement, port-related coordination and logistics requirements for your operation.</p><ul><li>Freight and cargo coordination enquiries</li><li>Port and container handling requirements</li><li>Operational and delivery planning</li></ul><a class="btn btn-gold" href="contact.html?service=Logistics%20Support">Discuss logistics requirements ↗</a></div></article>
 </div></div></section>
 <section class="section soft"><div class="container">
