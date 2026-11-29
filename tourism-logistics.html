@@ -39,6 +39,33 @@
 .process-step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff1b8;color:#675000;margin-bottom:14px}
 @media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.photo-grid,.process-grid{grid-template-columns:1fr}.service-hero{padding:54px 0}.photo-open{aspect-ratio:16/11}}
+
+/* Responsive image carousel */
+.gallery-carousel{position:relative;max-width:1120px;margin:26px auto 0;background:#101a16;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.carousel-stage{position:relative;min-height:260px;aspect-ratio:16/8;background:#111}
+.carousel-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
+.carousel-slide.is-active{opacity:1;visibility:visible}
+.carousel-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#101714}
+.carousel-overlay{position:absolute;inset:auto 0 0;padding:54px 24px 22px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;pointer-events:none}
+.carousel-overlay strong{display:block;font-size:clamp(1.05rem,2.4vw,1.55rem)}
+.carousel-overlay span{display:block;color:#e5e7eb;font-size:.92rem;margin-top:4px}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;border:1px solid #ffffff88;background:#101a16cc;color:#fff;width:46px;height:46px;border-radius:50%;font-size:28px;cursor:pointer;display:grid;place-items:center}
+.carousel-arrow.prev{left:14px}.carousel-arrow.next{right:14px}
+.carousel-arrow:focus-visible,.carousel-dot:focus-visible,.gallery-filter:focus-visible{outline:3px solid #e8bd52;outline-offset:3px}
+.carousel-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff}
+.carousel-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.carousel-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b7c0ba;cursor:pointer}
+.carousel-dot[aria-current="true"]{background:#075522;transform:scale(1.3)}
+.carousel-counter{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.carousel-play{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px auto 0;max-width:1120px}
+.gallery-thumb{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:#eee;aspect-ratio:4/3;cursor:pointer}
+.gallery-thumb[aria-current="true"]{border-color:#08712e}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
+@media(max-width:700px){.carousel-stage{aspect-ratio:4/3;min-height:230px}.carousel-overlay{padding:42px 16px 16px}.carousel-arrow{width:40px;height:40px}.gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.carousel-footer{padding:11px}}
+@media(prefers-reduced-motion:reduce){.carousel-slide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -66,15 +93,29 @@
 <section class="section soft"><div class="container">
 <div class="section-head"><span class="pill">Photo collection</span><h2>Vehicles &amp; logistics in focus.</h2><p>Browse the supplied photographs. Select an image to enlarge it, or filter the collection by category.</p></div>
 <div class="gallery-controls" role="group" aria-label="Filter photographs"><button class="gallery-filter" data-filter="all" aria-pressed="true">All photographs</button><button class="gallery-filter" data-filter="vehicles" aria-pressed="false">Tourism vehicles</button><button class="gallery-filter" data-filter="logistics" aria-pressed="false">Port logistics</button></div>
-<div class="photo-grid">
-<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — grey compact SUV"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Grey compact SUV</span></figcaption></figure>
-<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — silver Honda utility vehicle"><img src="assets/gallery/1000074186.jpg" alt="Silver Honda utility vehicle, rear view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Silver utility vehicle</span></figcaption></figure>
-<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — silver vehicle"><img src="assets/gallery/1000074031.jpg" alt="Silver passenger vehicle, front-side view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Silver vehicle</span></figcaption></figure>
-<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — black vehicle"><img src="assets/gallery/1000074030.jpg" alt="Black passenger vehicle, front-side view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Black vehicle</span></figcaption></figure>
-<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — blue vehicle"><img src="assets/gallery/1000074041.jpg" alt="Blue passenger vehicle, front view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Blue vehicle</span></figcaption></figure>
-<figure class="photo-item" data-category="logistics"><button class="photo-open" data-caption="Port logistics — container handling"><img src="assets/gallery/1000073963.jpg" alt="Heavy container handler lifting a shipping container at a port" loading="lazy"></button><figcaption class="photo-caption"><strong>Port operations</strong><span>Container handling</span></figcaption></figure>
-<figure class="photo-item" data-category="logistics"><button class="photo-open" data-caption="Port logistics — handling equipment"><img src="assets/gallery/1000073962.jpg" alt="Rear view of container handling equipment at a port" loading="lazy"></button><figcaption class="photo-caption"><strong>Port operations</strong><span>Logistics equipment</span></figcaption></figure>
-</div></div></section>
+<div class="gallery-carousel" aria-roledescription="carousel" aria-label="CODEYSA-STP vehicles and logistics photographs">
+<div class="carousel-stage" id="gallery-stage">
+<article class="carousel-slide is-active" data-category="vehicles" aria-hidden="false"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" fetchpriority="high"><div class="carousel-overlay"><strong>Tourism transport</strong><span>Passenger vehicle · Grey compact SUV</span></div></article>
+<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074186.jpg" alt="Silver passenger minivan, rear three-quarter view" loading="lazy"><div class="carousel-overlay"><strong>Passenger mobility</strong><span>Silver passenger minivan</span></div></article>
+<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074031.jpg" alt="Silver passenger vehicle, front-side view" loading="lazy"><div class="carousel-overlay"><strong>Vehicle hire enquiries</strong><span>Silver passenger vehicle</span></div></article>
+<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074030.jpg" alt="Black passenger vehicle, front-side view" loading="lazy"><div class="carousel-overlay"><strong>Vehicle hire enquiries</strong><span>Black passenger vehicle</span></div></article>
+<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074041.jpg" alt="Blue passenger vehicle, front view" loading="lazy"><div class="carousel-overlay"><strong>Passenger mobility</strong><span>Blue passenger vehicle</span></div></article>
+<article class="carousel-slide" data-category="logistics" aria-hidden="true"><img src="assets/gallery/1000073963.jpg" alt="Container handling equipment lifting a shipping container at a port" loading="lazy"><div class="carousel-overlay"><strong>Port and cargo operations</strong><span>Container handling equipment</span></div></article>
+<article class="carousel-slide" data-category="logistics" aria-hidden="true"><img src="assets/gallery/1000073962.jpg" alt="Heavy port logistics equipment beside shipping containers" loading="lazy"><div class="carousel-overlay"><strong>Logistics coordination</strong><span>Port handling equipment</span></div></article>
+</div>
+<button class="carousel-arrow prev" type="button" aria-label="Previous photograph">‹</button><button class="carousel-arrow next" type="button" aria-label="Next photograph">›</button>
+<div class="carousel-footer"><button class="carousel-play" type="button" aria-pressed="false">Pause slideshow</button><div class="carousel-dots" aria-label="Choose photograph"></div><span class="carousel-counter" aria-live="polite">1 / 7</span></div>
+</div>
+<div class="gallery-thumbs" aria-label="Photograph previews">
+<button class="gallery-thumb" type="button" aria-label="Show tourism transport photograph 1" aria-current="true"><img src="assets/gallery/1000074185.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show passenger mobility photograph 2" aria-current="false"><img src="assets/gallery/1000074186.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 3" aria-current="false"><img src="assets/gallery/1000074031.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 4" aria-current="false"><img src="assets/gallery/1000074030.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 5" aria-current="false"><img src="assets/gallery/1000074041.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show port operations photograph 6" aria-current="false"><img src="assets/gallery/1000073963.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Show logistics equipment photograph 7" aria-current="false"><img src="assets/gallery/1000073962.jpg" alt="" loading="lazy"></button>
+</div>
+</div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="pill">How to enquire</span><h2>A straightforward request process.</h2></div><div class="process-grid"><article class="process-step"><b>1</b><h3>Choose a service</h3><p>Select vehicle hire or logistics support and outline your requirement.</p></article><article class="process-step"><b>2</b><h3>Share your details</h3><p>Provide dates, locations, passenger or cargo details and preferred contact information.</p></article><article class="process-step"><b>3</b><h3>Confirm next steps</h3><p>Our team will review your enquiry and respond about availability, scope and arrangements.</p></article></div></div></section>
 <section class="section soft"><div class="container cta-band"><div><h2>Planning a trip or coordinating a shipment?</h2><p>Send CODEYSA-STP your requirements to start a conversation.</p></div><a class="btn btn-gold" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Submit an enquiry ↗</a></div></section>
 </main>
@@ -82,12 +123,22 @@
 <div class="viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Photograph viewer"><button class="viewer-close" aria-label="Close">×</button><button class="viewer-prev" aria-label="Previous photograph">‹</button><img id="viewer-image" alt=""><button class="viewer-next" aria-label="Next photograph">›</button><div class="viewer-caption" id="viewer-caption"></div></div>
 <script src="app.js"></script>
 <script>
-(()=>{const filters=[...document.querySelectorAll('.gallery-filter')],items=[...document.querySelectorAll('.photo-item')];filters.forEach(f=>f.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===f)));items.forEach(i=>i.hidden=f.dataset.filter!=='all'&&i.dataset.category!==f.dataset.filter)}));
-const modal=document.getElementById('photo-viewer'),img=document.getElementById('viewer-image'),cap=document.getElementById('viewer-caption');let current=0,active=[],focusBack=null;
-function refresh(){active=[...document.querySelectorAll('.photo-item:not([hidden]) .photo-open')]}
-function show(n){refresh();if(!active.length)return;current=(n+active.length)%active.length;const b=active[current];img.src=b.querySelector('img').src;img.alt=b.querySelector('img').alt;cap.textContent=b.dataset.caption;modal.classList.add('open');document.body.style.overflow='hidden';modal.querySelector('.viewer-close').focus()}
-function close(){modal.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src');if(focusBack)focusBack.focus()}
-document.querySelectorAll('.photo-open').forEach(b=>b.addEventListener('click',()=>{focusBack=b;refresh();show(active.indexOf(b))}));modal.querySelector('.viewer-close').addEventListener('click',close);modal.querySelector('.viewer-prev').addEventListener('click',()=>show(current-1));modal.querySelector('.viewer-next').addEventListener('click',()=>show(current+1));modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
-})();
+(()=>{
+const filters=[...document.querySelectorAll('.gallery-filter')],slides=[...document.querySelectorAll('.carousel-slide')],thumbs=[...document.querySelectorAll('.gallery-thumb')],dots=document.querySelector('.carousel-dots'),counter=document.querySelector('.carousel-counter'),play=document.querySelector('.carousel-play'),stage=document.querySelector('.carousel-stage'),prev=document.querySelector('.carousel-arrow.prev'),next=document.querySelector('.carousel-arrow.next');
+let current=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,touchX=0;
+function visible(){return slides.map((s,i)=>({s,i})).filter(x=>!x.s.hidden)}
+function render(index){const list=visible();if(!list.length)return;current=(index+list.length)%list.length;const chosen=list[current];slides.forEach(s=>{const active=s===chosen.s;s.classList.toggle('is-active',active);s.setAttribute('aria-hidden',String(!active))});thumbs.forEach((t,i)=>t.setAttribute('aria-current',String(slides.indexOf(chosen.s)===i)));[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));counter.textContent=(current+1)+' / '+list.length}
+function rebuild(){const list=visible();dots.replaceChildren();list.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='carousel-dot';b.setAttribute('aria-label','Show photograph '+(i+1));b.addEventListener('click',()=>{render(i);restart()});dots.append(b)});render(0)}
+function stop(){if(timer)clearInterval(timer);timer=null}
+function start(){stop();if(!paused&&visible().length>1)timer=setInterval(()=>render(current+1),5000);play.textContent=paused?'Play slideshow':'Pause slideshow';play.setAttribute('aria-pressed',String(paused))}
+function restart(){start()}
+function move(n){render(current+n);restart()}
+filters.forEach(f=>f.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===f)));slides.forEach(s=>s.hidden=f.dataset.filter!=='all'&&s.dataset.category!==f.dataset.filter);thumbs.forEach((t,i)=>t.hidden=slides[i].hidden);rebuild();restart()}));
+prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));thumbs.forEach((t,i)=>t.addEventListener('click',()=>{const list=visible(),position=list.findIndex(x=>x.i===i);if(position>=0){render(position);restart()}}));
+play.addEventListener('click',()=>{paused=!paused;start()});stage.addEventListener('mouseenter',stop);stage.addEventListener('mouseleave',start);stage.addEventListener('focusin',stop);stage.addEventListener('focusout',start);
+stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)move(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('button')&&['ArrowLeft','ArrowRight'].includes(e.key)){if(e.key==='ArrowLeft')move(-1);else move(1)}});
+document.addEventListener('visibilitychange',()=>document.hidden?stop():start());rebuild();start();
+})();;
 </script>
 </body></html>
