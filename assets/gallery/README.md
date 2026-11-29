@@ -1,5 +1,13 @@
-# CODEYSA-STP Tourism & Logistics Gallery
+# CODEYSA-STP Tourism Transport & Logistics page
 
-This folder contains the original tourism transport and port logistics photographs used by `gallery.html`.
+The page `tourism-logistics.html` displays seven original supplied photographs from this folder:
 
-Upload the seven original JPG files from the supplied gallery package into this directory, preserving their filenames.
+- `1000074185.jpg` — passenger vehicle
+- `1000074186.jpg` — passenger vehicle
+- `1000074031.jpg` — passenger vehicle
+- `1000074030.jpg` — passenger vehicle
+- `1000074041.jpg` — passenger vehicle
+- `1000073963.jpg` — port container handling
+- `1000073962.jpg` — port logistics equipment
+
+Upload these seven original JPG files into this directory without renaming, cropping, or editing them. The page includes category filters and an image viewer. The contact form supports preselected Vehicle Hire and Logistics Support enquiries.
