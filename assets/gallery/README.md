@@ -1,13 +1,17 @@
-# CODEYSA-STP Tourism Transport & Logistics page
+# CODEYSA-STP Tourism Transport & Logistics Gallery
 
-The page `tourism-logistics.html` displays seven original supplied photographs from this folder:
+This directory holds the seven original supplied photographs referenced by `tourism-logistics.html`.
 
-- `1000074185.jpg` — passenger vehicle
-- `1000074186.jpg` — passenger vehicle
-- `1000074031.jpg` — passenger vehicle
-- `1000074030.jpg` — passenger vehicle
-- `1000074041.jpg` — passenger vehicle
-- `1000073963.jpg` — port container handling
-- `1000073962.jpg` — port logistics equipment
+| Filename | Gallery category | Description |
+| --- | --- | --- |
+| `1000074185.jpg` | Tourism vehicles | Grey compact SUV |
+| `1000074186.jpg` | Tourism vehicles | Silver passenger minivan |
+| `1000074031.jpg` | Tourism vehicles | Silver passenger vehicle |
+| `1000074030.jpg` | Tourism vehicles | Black passenger vehicle |
+| `1000074041.jpg` | Tourism vehicles | Blue passenger vehicle |
+| `1000073963.jpg` | Port logistics | Container handling equipment |
+| `1000073962.jpg` | Port logistics | Port handling equipment |
 
-Upload these seven original JPG files into this directory without renaming, cropping, or editing them. The page includes category filters and an image viewer. The contact form supports preselected Vehicle Hire and Logistics Support enquiries.
+Keep the original photographs and filenames. The page presents the images in a responsive slideshow with automatic playback, pause/play, previous/next controls, category filters, thumbnail navigation, touch swipe support and reduced-motion support.
+
+The photographs are supplied source assets; do not apply artificial vehicle specifications, availability claims or logistics service guarantees to their captions.
