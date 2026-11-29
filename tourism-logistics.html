@@ -9,6 +9,11 @@
 <style>
 .service-hero{background:linear-gradient(120deg,rgba(5,54,25,.94),rgba(7,27,67,.88)),url('assets/gallery/1000073963.jpg') center/cover;color:#fff;padding:72px 0}
 .service-hero p{max-width:720px;color:#e4ecf4;font-size:1.08rem}
+.service-hero .gallery-carousel{margin:34px auto 0;max-width:1160px;border:1px solid #ffffff2b}
+.service-hero .carousel-stage{aspect-ratio:16/7;min-height:300px}
+.service-hero .carousel-slide img{object-fit:contain}
+.service-hero .gallery-thumbs{max-width:1160px;margin-top:12px}
+@media(max-width:700px){.service-hero .carousel-stage{aspect-ratio:4/3;min-height:220px}}
 .service-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .service-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
@@ -83,16 +88,6 @@
 <h1>Tourism transport &amp; logistics support.</h1>
 <p>Explore vehicle hire enquiries for visitors and practical logistics coordination enquiries for businesses operating in or connected with São Tomé &amp; Príncipe.</p>
 <div class="service-actions"><a class="btn btn-gold" href="#vehicle-enquiries">Explore vehicle options</a><a class="btn btn-outline" href="#logistics-enquiries">Discuss logistics support</a></div>
-</div></section>
-<section class="section" id="services"><div class="container">
-<div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
-<div class="service-grid">
-<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="contact.html?service=Vehicle%20Hire">Check vehicle availability ↗</a></div></article>
-<article class="service-card" id="logistics-enquiries"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment at a shipping terminal" loading="lazy"><div class="service-card-body"><span class="pill">Cargo &amp; operations</span><h3>Logistics service enquiries</h3><p>Discuss cargo movement, port-related coordination and logistics requirements for your operation.</p><ul><li>Freight and cargo coordination enquiries</li><li>Port and container handling requirements</li><li>Operational and delivery planning</li></ul><a class="btn btn-gold" href="contact.html?service=Logistics%20Support">Discuss logistics requirements ↗</a></div></article>
-</div></div></section>
-<section class="section soft"><div class="container">
-<div class="section-head"><span class="pill">Photo collection</span><h2>Vehicles &amp; logistics in focus.</h2><p>Browse the supplied photographs. Select an image to enlarge it, or filter the collection by category.</p></div>
-<div class="gallery-controls" role="group" aria-label="Filter photographs"><button class="gallery-filter" data-filter="all" aria-pressed="true">All photographs</button><button class="gallery-filter" data-filter="vehicles" aria-pressed="false">Tourism vehicles</button><button class="gallery-filter" data-filter="logistics" aria-pressed="false">Port logistics</button></div>
 <div class="gallery-carousel" aria-roledescription="carousel" aria-label="CODEYSA-STP vehicles and logistics photographs">
 <div class="carousel-stage" id="gallery-stage">
 <article class="carousel-slide is-active" data-category="vehicles" aria-hidden="false"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" fetchpriority="high"><div class="carousel-overlay"><strong>Tourism transport</strong><span>Passenger vehicle · Grey compact SUV</span></div></article>
@@ -115,6 +110,17 @@
 <button class="gallery-thumb" type="button" aria-label="Show port operations photograph 6" aria-current="false"><img src="assets/gallery/1000073963.jpg" alt="" loading="lazy"></button>
 <button class="gallery-thumb" type="button" aria-label="Show logistics equipment photograph 7" aria-current="false"><img src="assets/gallery/1000073962.jpg" alt="" loading="lazy"></button>
 </div>
+
+</div></section>
+<section class="section" id="services"><div class="container">
+<div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
+<div class="service-grid">
+<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="contact.html?service=Vehicle%20Hire">Check vehicle availability ↗</a></div></article>
+<article class="service-card" id="logistics-enquiries"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment at a shipping terminal" loading="lazy"><div class="service-card-body"><span class="pill">Cargo &amp; operations</span><h3>Logistics service enquiries</h3><p>Discuss cargo movement, port-related coordination and logistics requirements for your operation.</p><ul><li>Freight and cargo coordination enquiries</li><li>Port and container handling requirements</li><li>Operational and delivery planning</li></ul><a class="btn btn-gold" href="contact.html?service=Logistics%20Support">Discuss logistics requirements ↗</a></div></article>
+</div></div></section>
+<section class="section soft"><div class="container">
+<div class="section-head"><span class="pill">Photo collection</span><h2>Vehicles &amp; logistics in focus.</h2><p>Browse the supplied photographs. Select an image to enlarge it, or filter the collection by category.</p></div>
+<div class="gallery-controls" role="group" aria-label="Filter photographs"><button class="gallery-filter" data-filter="all" aria-pressed="true">All photographs</button><button class="gallery-filter" data-filter="vehicles" aria-pressed="false">Tourism vehicles</button><button class="gallery-filter" data-filter="logistics" aria-pressed="false">Port logistics</button></div>
 </div></section>
 <section class="section"><div class="container"><div class="section-head"><span class="pill">How to enquire</span><h2>A straightforward request process.</h2></div><div class="process-grid"><article class="process-step"><b>1</b><h3>Choose a service</h3><p>Select vehicle hire or logistics support and outline your requirement.</p></article><article class="process-step"><b>2</b><h3>Share your details</h3><p>Provide dates, locations, passenger or cargo details and preferred contact information.</p></article><article class="process-step"><b>3</b><h3>Confirm next steps</h3><p>Our team will review your enquiry and respond about availability, scope and arrangements.</p></article></div></div></section>
 <section class="section soft"><div class="container cta-band"><div><h2>Planning a trip or coordinating a shipment?</h2><p>Send CODEYSA-STP your requirements to start a conversation.</p></div><a class="btn btn-gold" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Submit an enquiry ↗</a></div></section>
