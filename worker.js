@@ -164,6 +164,18 @@ async function route(request, env) {
     return json({ok:true},200,{"set-cookie":cookie("",0)});
   }
   if (path==="/api/me" && method==="GET") { const u=await userFor(request,env); return u?json({user:u}):fail("Please sign in.",401); }
+  if (path==="/api/whatsapp-leads" && method==="POST") {
+    const wait=await rateLimit(env,request,"whatsapp-lead",20,3600); if(wait) return rateLimited(wait);
+    const b=await body(request); if(!b || typeof b!=="object") return fail("Invalid enquiry details.");
+    if(safeText(b.website,180)) return fail("Enquiry could not be accepted.",400);
+    const name=safeText(b.name,120),email=safeText(b.email,190).toLowerCase(),phone=safeText(b.phone,60);
+    const service=safeText(b.service,160)||"General enquiry",message=safeText(b.message,3000),sourcePage=safeText(b.source_page,180)||"/";
+    const details=typeof b.details==="object"&&b.details?JSON.stringify(b.details).slice(0,6000):"{}";
+    if(name.length<2 || (!validEmail(email) && phone.replace(/\D/g,"").length<5)) return fail("Please provide your name and a valid email address or phone number.");
+    const id=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO whatsapp_leads (id,visitor_name,email,phone,service,message,source_page,details_json,status) VALUES (?,?,?,?,?,?,?,?,'new')").bind(id,name,email,phone,service,message,sourcePage,details).run();
+    return json({ok:true,id},201);
+  }
   if (path==="/api/rfqs" && method==="POST") {
     const wait=await rateLimit(env,request,"rfq",10,3600);
     if(wait) return rateLimited(wait);
@@ -405,6 +417,21 @@ async function route(request, env) {
       await env.DB.prepare("UPDATE product_reviews SET status=?,moderated_by=?,moderated_at=datetime('now'),updated_at=datetime('now') WHERE id=?").bind(b.status,user.id,id).run();
       await audit(env,user.id,"review."+b.status,"product_review",id,"Review moderation status changed from "+review.status+" to "+b.status);
       return json({ok:true,message:"Review moderation updated."});
+    }
+    if(path==="/api/admin/whatsapp-leads" && method==="GET") {
+      const status=url.searchParams.get("status")||"all";
+      const base="SELECT id,visitor_name,email,phone,service,message,source_page,details_json,status,created_at,updated_at FROM whatsapp_leads";
+      const rows=status==="all"?await env.DB.prepare(base+" ORDER BY created_at DESC LIMIT 500").all():await env.DB.prepare(base+" WHERE status=? ORDER BY created_at DESC LIMIT 500").bind(status).all();
+      const count=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(CASE WHEN status='new' THEN 1 ELSE 0 END) AS new_count FROM whatsapp_leads").first();
+      return json({leads:rows.results,stats:{total:count.total||0,new:count.new_count||0}});
+    }
+    if(path.startsWith("/api/admin/whatsapp-leads/") && method==="POST") {
+      const id=decodeURIComponent(path.split("/").pop()||""),b=await body(request);
+      if(!["new","contacted","qualified","closed"].includes(b?.status)) return fail("Choose a valid lead status.");
+      const result=await env.DB.prepare("UPDATE whatsapp_leads SET status=?,updated_at=datetime('now') WHERE id=?").bind(b.status,id).run();
+      if(!result.meta?.changes) return fail("WhatsApp lead not found.",404);
+      await audit(env,user.id,"whatsapp_lead."+b.status,"whatsapp_lead",id,"WhatsApp enquiry lead status updated");
+      return json({ok:true,message:"WhatsApp lead updated."});
     }
     if(path==="/api/admin/rfqs" && method==="GET") {
       const status=url.searchParams.get("status")||"all";
