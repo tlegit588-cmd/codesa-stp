@@ -140,6 +140,20 @@
 @media(max-width:850px){.itinerary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.itinerary-grid{grid-template-columns:1fr}}
 
+
+.partner-directory{padding:clamp(42px,6vw,76px) 0;background:#f6faf5}
+.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
+.partner-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:9px}
+.partner-card h3{margin:0;color:#12452a}
+.partner-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
+.partner-card .partner-type{font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9b7600}
+.partner-card a{margin-top:auto;padding-top:8px;color:#08752b;font-weight:850}
+.partner-directory-note{margin-top:20px;padding:15px 17px;background:#fff8dc;border-left:4px solid var(--gold);border-radius:9px;color:#5c4b12;font-size:.86rem}
+.partner-cta{margin-top:28px;padding:clamp(22px,3vw,34px);border-radius:20px;background:#083f22;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.partner-cta p{margin:4px 0 0;color:#e1eee4}
+@media(max-width:850px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.partner-grid{grid-template-columns:1fr}.partner-cta{align-items:flex-start;flex-direction:column}.partner-cta .btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -261,7 +275,19 @@
 </form>
 </div>
 </div></section>
-<section class="section" id="services"><div class="container">
+<section class="partner-directory" id="tourism-partners"><div class="container">
+<div class="section-head"><span class="pill">Local tourism network</span><h2>Connect with local guides and responsible tourism initiatives.</h2><p>Explore public tourism and community resources that can help you plan your stay. CODEYSA-STP can help route your enquiry to the right type of service.</p></div>
+<div class="partner-grid">
+<article class="partner-card"><span class="partner-type">Tourist guide association</span><h3>Associação Guias de São Tomé e Príncipe (AGSTP)</h3><p>Association of local tourist guides, including guides working in Obô Natural Park and responsible tourism routes.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
+<article class="partner-card"><span class="partner-type">Local guide initiative</span><h3>Associação Lussua Local Tour And Guide</h3><p>Local guiding initiative listed in the Monte Café district network. Contact details and current activities should be reconfirmed with the provider.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
+<article class="partner-card"><span class="partner-type">Nature &amp; community</span><h3>Associação Monte Pico</h3><p>Environmental and biodiversity protection initiative based in Monte Café, Mé-Zóchi.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
+<article class="partner-card"><span class="partner-type">Coffee experience</span><h3>CECAFEB</h3><p>Organic coffee producers’ cooperative listed in the Monte Café local network. Ask about current visitor experiences and availability.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
+<article class="partner-card"><span class="partner-type">Sustainable accommodation</span><h3>PTRS accommodation directory</h3><p>Explore accommodation options presented by the Responsible and Sustainable Tourism Platform.</p><a href="https://ptrs-st.org/en/accommodation/" target="_blank" rel="noopener">Browse accommodation ↗</a></article>
+<article class="partner-card"><span class="partner-type">Tour operators</span><h3>Official tourism operator directory</h3><p>Consult the destination tourism directory for travel agencies and tourism operators in São Tomé and Príncipe.</p><a href="https://visitsaotomeprincipe.st/en/node/37" target="_blank" rel="noopener">Browse tourism agencies ↗</a></article>
+</div>
+<p class="partner-directory-note">Directory information is sourced from public tourism platforms. Listing here does not mean CODEYSA-STP has audited, contracted, endorsed or confirmed availability with any provider. Confirm licences, service details, prices and dates directly before booking.</p>
+<div class="partner-cta"><div><h2>Are you a local tourism provider?</h2><p>Guides, accommodation owners, tour operators, transport providers and community initiatives can ask to be considered for the CODEYSA-STP network.</p></div><a class="btn btn-gold" href="tourism-partners.html#provider-application">Apply to join ↗</a></div>
+</div></section><section class="section" id="services"><div class="container">
 <div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
 <div class="service-grid">
 <article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="#check-availability">Check vehicle availability ↓</a></div></article>
