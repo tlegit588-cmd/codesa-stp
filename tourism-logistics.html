@@ -128,6 +128,18 @@
 @media(max-width:850px){.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.destination-grid{grid-template-columns:1fr}}
 
+
+.itinerary-section{padding:clamp(42px,6vw,76px) 0;background:#fff}
+.itinerary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
+.itinerary-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 25px rgba(7,27,67,.05)}
+.itinerary-card .duration{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff5cf;color:#715600;font-size:.75rem;font-weight:900}
+.itinerary-card h3{margin:12px 0 8px;color:#12452a}
+.itinerary-card p,.itinerary-card li{color:var(--muted);font-size:.9rem}
+.itinerary-card ul{padding-left:19px}
+.itinerary-card a{display:inline-flex;margin-top:8px;color:#08752b;font-weight:850}
+@media(max-width:850px){.itinerary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.itinerary-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -202,16 +214,25 @@
 <section class="destination-section" id="featured-destinations"><div class="container">
 <div class="section-head"><span class="pill">Featured destinations</span><h2>Explore the islands, one experience at a time.</h2><p>Discover a selection of places across São Tomé and Príncipe. Choose a destination to include it in your personal trip enquiry.</p></div>
 <div class="destination-grid">
-<article class="destination-card"><span class="destination-region">Northern São Tomé</span><h3>Lagoa Azul</h3><p>A coastal lagoon known for its clear turquoise water and opportunities to enjoy the shoreline and marine environment.</p><a href="#trip-planner">Include Lagoa Azul in my trip ↗</a></article>
+<article class="destination-card"><span class="destination-region">Northern São Tomé</span><h3>Lagoa Azul</h3><p>A coastal lagoon known for its clear turquoise water and opportunities to enjoy the shoreline and marine environment.</p><a href="destination.html?place=lagoa-azul">Explore destination ↗</a></article>
 <article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Pico Cão Grande</h3><p>An iconic volcanic rock formation rising dramatically above the southern landscape, a striking stop for nature and photography interests.</p><a href="#trip-planner">Ask about visiting ↗</a></article>
 <article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Ilhéu das Rolas</h3><p>A small island south of São Tomé, known for its beaches and the equator landmark. Travel arrangements should be checked before departure.</p><a href="#trip-planner">Plan an island visit ↗</a></article>
 <article class="destination-card"><span class="destination-region">Central São Tomé</span><h3>Roça Água Izé</h3><p>A historic cocoa plantation site that offers a window into the islands’ agricultural and cultural heritage.</p><a href="#trip-planner">Add a heritage stop ↗</a></article>
 <article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Roça Sundy</h3><p>A historic plantation site on Príncipe, associated with the island’s cocoa-growing history and cultural heritage.</p><a href="#trip-planner">Plan a Príncipe experience ↗</a></article>
-<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Praia Banana</h3><p>A quiet beach framed by tropical vegetation, offering a coastal escape on Príncipe.</p><a href="#trip-planner">Include Praia Banana ↗</a></article>
+<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Praia Banana</h3><p>A quiet beach framed by tropical vegetation, offering a coastal escape on Príncipe.</p><a href="destination.html?place=praia-banana">Explore destination ↗</a></article>
 </div>
 <p class="destination-note">Destination descriptions are introductory. Access, local conditions, guides, transport and any required boat transfers should be confirmed before travel.</p>
 </div></section>
-<section class="section soft" id="travel-guides"><div class="container">
+<section class="itinerary-section" id="sample-itineraries"><div class="container">
+<div class="section-head"><span class="pill">Suggested experiences</span><h2>Choose a starting point for your journey.</h2><p>These are sample itinerary ideas, not fixed packages. Route, duration, transport, guide availability and prices are confirmed individually.</p></div>
+<div class="itinerary-grid">
+<article class="itinerary-card"><span class="duration">Half-day idea</span><h3>North Coast &amp; Lagoa Azul</h3><p>A relaxed coastal outing for visitors interested in scenery and the sea.</p><ul><li>North coast viewpoints</li><li>Lagoa Azul stop</li><li>Optional snorkeling subject to local conditions</li></ul><a href="destination.html?place=lagoa-azul">Explore destination ↗</a></article>
+<article class="itinerary-card"><span class="duration">Full-day idea</span><h3>Southern Nature &amp; Coast</h3><p>A scenic route through southern landscapes and selected coastal stops.</p><ul><li>Pico Cão Grande viewpoint area</li><li>South coast beaches</li><li>Optional Ilhéu das Rolas transfer enquiry</li></ul><a href="destination.html?place=pico-cao-grande">Explore destination ↗</a></article>
+<article class="itinerary-card"><span class="duration">Culture &amp; heritage</span><h3>Cocoa &amp; Plantation Heritage</h3><p>A cultural day focused on the islands’ plantation and agricultural history.</p><ul><li>Roça Água Izé</li><li>Local heritage stops</li><li>Optional food and community experiences</li></ul><a href="destination.html?place=agua-ize">Explore destination ↗</a></article>
+<article class="itinerary-card"><span class="duration">Príncipe escape</span><h3>Príncipe Island Discovery</h3><p>Plan a separate island stay around beaches, viewpoints and heritage.</p><ul><li>Praia Banana</li><li>Roça Sundy</li><li>Local transport and stay coordination</li></ul><a href="destination.html?place=praia-banana">Explore destination ↗</a></article>
+<article class="itinerary-card"><span class="duration">Tailor-made</span><h3>Nature &amp; Rainforest</h3><p>Ask about guided nature experiences and suitable trails for your fitness and schedule.</p><ul><li>Obô forest area</li><li>Waterfalls and viewpoints</li><li>Guide and access arrangements</li></ul><a href="#trip-planner">Request a nature trip ↗</a></article>
+<article class="itinerary-card"><span class="duration">Custom trip</span><h3>Your own island itinerary</h3><p>Combine destinations, vehicle hire, transfers and activities around your dates.</p><ul><li>Choose your interests</li><li>Set your travel dates</li><li>Receive a personal follow-up</li></ul><a href="#trip-planner">Build my itinerary ↗</a></article>
+</div></div></section><section class="section soft" id="travel-guides"><div class="container">
 <div class="section-head"><span class="pill">Travel inspiration &amp; advice</span><h2>Helpful guides before you go.</h2><p>Editorial topics to help visitors prepare. Ask CODEYSA-STP for assistance with details relevant to your own trip.</p></div>
 <div class="tourism-guides">
 <article class="tourism-guide"><small>Destination guide</small><h3>First time in São Tomé &amp; Príncipe?</h3><p>Think about how many days you have, which island you want to explore and how you will move between places.</p></article>
