@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#252321">
-<meta name="description" content="Explore CODEYSA-STP vehicle hire enquiries, tourism transport and port logistics support in São Tomé and Príncipe.">
+<meta name="description" content="Discover São Tomé and Príncipe with CODEYSA-STP. Explore island experiences, travel tips, car hire, excursions and personalized trip planning.">
 <title>Tourism Transport & Logistics | CODEYSA-STP</title>
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -86,6 +86,35 @@
 @media(max-width:760px){.availability-panel{grid-template-columns:1fr;gap:18px}.availability-form{grid-template-columns:1fr}.availability-form .field-wide{grid-column:auto}.availability-form button{width:100%}}
 
 
+
+/* Tourism discovery hub inspired by editorial destination guides */
+.tourism-hub{padding:clamp(42px,6vw,76px) 0;background:#fff}
+.tourism-hub .section-head{max-width:780px}
+.tourism-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:28px}
+.tourism-category{display:flex;flex-direction:column;min-height:190px;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#f7faf6,#fff);box-shadow:0 8px 24px rgba(7,27,67,.05)}
+.tourism-category .category-icon{font-size:1.8rem}
+.tourism-category h3{margin:10px 0 6px;color:#12452a}
+.tourism-category p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+.tourism-category a{margin-top:auto;padding-top:14px;color:#08752b;font-weight:850}
+.tourism-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.tourism-guide{padding:22px;border:1px solid var(--line);border-radius:17px;background:#fff}
+.tourism-guide small{color:#9b7600;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.tourism-guide h3{margin:9px 0;color:#183d28;font-size:1.12rem}
+.tourism-guide p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
+.tourism-planner{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:28px;align-items:start;padding:clamp(20px,3vw,34px);border:1px solid #dce8dc;border-radius:22px;background:#f6faf5}
+.tourism-planner-copy h2{color:#123d25;font-size:clamp(1.6rem,3vw,2.2rem)}
+.tourism-planner-copy p{color:var(--muted);line-height:1.7}
+.tourism-plan-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tourism-plan-form label{display:grid;gap:6px;font-size:.86rem;font-weight:800}
+.tourism-plan-form input,.tourism-plan-form select,.tourism-plan-form textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.tourism-plan-form textarea{min-height:100px;resize:vertical}
+.tourism-plan-form .wide{grid-column:1/-1}
+.tourism-plan-form button{grid-column:1/-1;justify-self:start}
+.tourism-disclaimer{grid-column:1/-1;margin:0;color:var(--muted);font-size:.8rem}
+@media(max-width:900px){.tourism-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tourism-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.tourism-planner{grid-template-columns:1fr}.tourism-plan-form{grid-template-columns:1fr}.tourism-plan-form .wide{grid-column:auto}.tourism-plan-form button{width:100%}}
+@media(max-width:520px){.tourism-category-grid,.tourism-guides{grid-template-columns:1fr}.tourism-category{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -144,6 +173,48 @@
 <button class="btn btn-gold" type="submit">Send availability request on WhatsApp ↗</button>
 </form>
 </div></div></section>
+<section class="tourism-hub" id="tourism-discovery-hub"><div class="container">
+<div class="section-head"><span class="pill">Discover the islands</span><h2>Plan more than a transfer. Experience São Tomé &amp; Príncipe.</h2><p>Explore island highlights, local experiences and practical travel support. Start with an idea, then tell us what kind of journey you want to create.</p></div>
+<div class="tourism-category-grid">
+<article class="tourism-category"><span class="category-icon">🌿</span><h3>Nature &amp; landscapes</h3><p>Explore tropical scenery, forests, viewpoints and the islands’ natural character.</p><a href="#trip-planner">Plan a nature trip ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🏖️</span><h3>Beaches &amp; coast</h3><p>Build a coastal itinerary around beach time, relaxed stops and island discovery.</p><a href="#trip-planner">Plan a beach visit ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🧭</span><h3>Tours &amp; excursions</h3><p>Ask about guided outings, day trips and tailor-made experiences.</p><a href="#trip-planner">Request an excursion ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🚙</span><h3>Car hire &amp; transfers</h3><p>Coordinate vehicle needs, airport pickup and transport between destinations.</p><a href="#check-availability">Check vehicle availability ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🏡</span><h3>Accommodation</h3><p>Tell us your preferred island, dates and accommodation style for assistance.</p><a href="#trip-planner">Ask about stays ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🍫</span><h3>Culture &amp; local life</h3><p>Include food, heritage, plantations, communities and local discoveries in your plans.</p><a href="#trip-planner">Explore local experiences ↗</a></article>
+<article class="tourism-category"><span class="category-icon">✈️</span><h3>Travel planning</h3><p>Bring together dates, transport, accommodation and activities in one enquiry.</p><a href="#trip-planner">Build my trip ↗</a></article>
+<article class="tourism-category"><span class="category-icon">🧳</span><h3>Practical travel tips</h3><p>Prepare for arrival with questions about timing, local movement and what to bring.</p><a href="#travel-guides">Read travel tips ↗</a></article>
+</div>
+</div></section>
+<section class="section soft" id="travel-guides"><div class="container">
+<div class="section-head"><span class="pill">Travel inspiration &amp; advice</span><h2>Helpful guides before you go.</h2><p>Editorial topics to help visitors prepare. Ask CODEYSA-STP for assistance with details relevant to your own trip.</p></div>
+<div class="tourism-guides">
+<article class="tourism-guide"><small>Destination guide</small><h3>First time in São Tomé &amp; Príncipe?</h3><p>Think about how many days you have, which island you want to explore and how you will move between places.</p></article>
+<article class="tourism-guide"><small>Getting around</small><h3>Car hire or a local guide?</h3><p>Compare independent transport with a guided experience based on your route, comfort and activities.</p></article>
+<article class="tourism-guide"><small>Trip planning</small><h3>How to shape an island itinerary</h3><p>Group nearby experiences, allow time for travel and leave room for changes in weather and local schedules.</p></article>
+<article class="tourism-guide"><small>Accommodation</small><h3>Choosing where to stay</h3><p>Consider your activities, preferred pace, transport arrangements and the location that best suits your plans.</p></article>
+<article class="tourism-guide"><small>Experiences</small><h3>Plan excursions around your interests</h3><p>Tell us whether you prefer nature, beaches, culture, food or a mix so your enquiry can be more specific.</p></article>
+<article class="tourism-guide"><small>Before departure</small><h3>Prepare your travel details</h3><p>Check entry requirements with official sources and keep your travel dates, accommodation and contact details handy.</p></article>
+</div>
+</div></section>
+<section class="section" id="trip-planner"><div class="container">
+<div class="tourism-planner">
+<div class="tourism-planner-copy"><span class="pill">Personalized trip request</span><h2>Let’s plan your São Tomé experience.</h2><p>Share your travel dates, group size and interests. CODEYSA-STP will receive your request on WhatsApp and can discuss suitable next steps.</p><p><strong>One enquiry can cover:</strong> tours, car hire, airport transfers, accommodation assistance and local experiences.</p></div>
+<form class="tourism-plan-form" data-whatsapp="2399860074">
+<label>Full name<input name="Full name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
+<label>Email address<input type="email" name="Email" autocomplete="email" placeholder="you@example.com"></label>
+<label>WhatsApp / phone<input type="tel" name="Phone" autocomplete="tel" required placeholder="Include country code"></label>
+<label>Country of residence<input name="Country" autocomplete="country-name" placeholder="Your country"></label>
+<label>Preferred arrival date<input type="date" name="Arrival date"></label>
+<label>Preferred departure date<input type="date" name="Departure date"></label>
+<label>Number of travellers<select name="Travellers"><option value="">Select group size</option><option>1 traveller</option><option>2 travellers</option><option>3–4 travellers</option><option>5–7 travellers</option><option>8+ travellers</option></select></label>
+<label>What are you interested in?<select name="Main interest"><option value="">Choose an interest</option><option>Nature and landscapes</option><option>Beaches and coast</option><option>Tours and excursions</option><option>Car hire and transfers</option><option>Accommodation</option><option>Culture and local experiences</option><option>Complete trip planning</option></select></label>
+<label class="wide">Tell us about your trip<textarea name="Trip details" placeholder="Places you hope to visit, activities, budget range or any support you need"></textarea></label>
+<p class="tourism-disclaimer">This is a travel-planning enquiry, not a confirmed booking. Availability, prices and arrangements must be confirmed directly.</p>
+<button class="btn btn-gold" type="submit">Send trip plan on WhatsApp ↗</button>
+</form>
+</div>
+</div></section>
 <section class="section" id="services"><div class="container">
 <div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
 <div class="service-grid">
