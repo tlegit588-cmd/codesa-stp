@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252321">
+<meta name="description" content="Explore destinations in São Tomé and Príncipe and send a personalized tourism enquiry to CODEYSA-STP.">
+<title>Destination Guide | CODEYSA-STP</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.destination-hero{padding:64px 0;background:linear-gradient(125deg,#06451f,#0b3154);color:#fff}
+.destination-hero p{max-width:720px;color:#e3eee6;font-size:1.05rem}
+.destination-content{padding:44px 0}
+.destination-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.7fr);gap:28px;align-items:start}
+.destination-panel{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.destination-panel h2,.destination-panel h3{color:#12452a}
+.destination-panel p,.destination-panel li{color:var(--muted);line-height:1.75}
+.destination-enquiry{padding:24px;border-radius:18px;background:#f5faf4;border:1px solid #dce8dc}
+.destination-enquiry form{display:grid;gap:12px}
+.destination-enquiry label{display:grid;gap:6px;font-weight:800;font-size:.88rem}
+.destination-enquiry input,.destination-enquiry select,.destination-enquiry textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.destination-enquiry textarea{min-height:90px}
+.destination-callout{padding:16px;border-left:4px solid var(--gold);background:#fff8dc;color:#5c4b12;border-radius:8px;font-size:.88rem}
+.destination-back{display:inline-flex;margin-top:18px;color:#08752b;font-weight:850}
+@media(max-width:780px){.destination-layout{grid-template-columns:1fr}.destination-hero{padding:48px 0}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Destination guide • Tourism experiences</span><span>São Tomé &amp; Príncipe</span></div></div>
+<header><div class="container nav">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>TRAVEL · BUSINESS · INVESTMENT</small></span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="nav-links"><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="travel.html">Travel &amp; Visa</a><a href="tourism-logistics.html" class="active">Tourism &amp; Logistics</a><a href="investment.html">Business &amp; Investment</a><a href="4tree.html">4Tree Agriculture</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="nav-cta" href="tourism-logistics.html#trip-planner">Plan a trip ↗</a>
+</div></header>
+<main>
+<section class="destination-hero"><div class="container"><div class="breadcrumb"><a href="tourism-logistics.html" style="color:#fff">Tourism</a> / Destination guide</div><span class="eyebrow">Explore the islands</span><h1 id="destination-title">Discover São Tomé &amp; Príncipe</h1><p id="destination-intro">Explore island landscapes, beaches and cultural heritage. Choose an experience and send us your travel enquiry.</p><a class="btn btn-gold" href="#destination-enquiry">Enquire about this destination ↗</a></div></section>
+<section class="destination-content"><div class="container destination-layout">
+<article class="destination-panel">
+<span class="pill" id="destination-region">Destination guide</span><h2 id="destination-heading">A place to explore</h2><p id="destination-description">Learn more about this destination and discuss access, transport and activities before your visit.</p>
+<h3>Ideas for your visit</h3><ul id="destination-ideas"><li>Ask about local transport and access arrangements.</li><li>Confirm conditions and availability before travel.</li><li>Include this destination in a wider island itinerary.</li></ul>
+<div class="destination-callout">Travel arrangements, access conditions, guides, boat transfers and activity availability can change. Confirm details locally before departure.</div>
+<a class="destination-back" href="tourism-logistics.html#featured-destinations">← Back to featured destinations</a>
+</article>
+<aside class="destination-enquiry" id="destination-enquiry"><span class="pill">Personalized enquiry</span><h2>Interested in visiting?</h2><p>Tell us what you need and send your request directly to CODEYSA-STP on WhatsApp.</p>
+<form data-whatsapp="2399860074">
+<input type="hidden" name="Destination" id="destination-field" value="São Tomé & Príncipe">
+<label>Full name<input name="Full name" autocomplete="name" required minlength="2" placeholder="Your full name"></label>
+<label>WhatsApp / phone<input name="Phone" type="tel" autocomplete="tel" required placeholder="Include country code"></label>
+<label>Preferred visit date<input name="Visit date" type="date"></label>
+<label>Number of visitors<select name="Visitors"><option value="">Select group size</option><option>1</option><option>2</option><option>3–4</option><option>5–7</option><option>8+</option></select></label>
+<label>What support do you need?<select name="Support needed"><option>Transport / vehicle hire</option><option>Local guide / excursion</option><option>Boat transfer information</option><option>Accommodation assistance</option><option>Complete itinerary planning</option></select></label>
+<label>Additional details<textarea name="Additional details" placeholder="Tell us about your plans"></textarea></label>
+<button class="btn btn-gold" type="submit">Chat Now on WhatsApp ↗</button>
+</form>
+</aside>
+</div></section>
+</main>
+<footer><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>TRAVEL · BUSINESS · INVESTMENT</small></span></a><p>Explore destinations and plan travel experiences in São Tomé &amp; Príncipe.</p></div><div><h3>Explore</h3><a href="tourism-logistics.html">Tourism &amp; Logistics</a><a href="travel.html">Travel &amp; Visa</a><a href="about.html">About</a></div><div><h3>Contact</h3><a href="tel:+2399860074">+239 986 0074</a><a href="tourism-logistics.html#trip-planner">Plan your trip</a></div></div><div class="footer-bottom">© <span data-year></span> CODEYSA-STP</div></div></footer>
+<script>
+(()=>{const destinations={
+"lagoa-azul":{name:"Lagoa Azul",region:"Northern São Tomé · Lobata District",intro:"Discover the clear-water bay on São Tomé’s northern coast.",description:"Lagoa Azul is a well-known bay on the northwest coast of São Tomé. The national tourism portal highlights it for its clear water and marine life, including opportunities for diving and snorkeling. Access to the shore includes a steep descent from the road.",ideas:["Enjoy the coastal viewpoint and beach area.","Ask about snorkeling or diving with qualified local operators.","Check sea conditions, access and transport before setting out."]},
+"pico-cao-grande":{name:"Pico Cão Grande",region:"Southern São Tomé · Caué Region",intro:"See one of the archipelago’s most striking volcanic landmarks.",description:"Pico Cão Grande is a dramatic volcanic monolith rising above the southern rainforest landscape. The official tourism portal describes it as an iconic natural monument. Viewpoint visits and any trekking plans should be discussed with local guides and checked against weather and access conditions.",ideas:["Plan a scenic drive through the southern region.","Ask about safe viewpoints and a qualified local guide.","Do not attempt a climb without specialist expertise and appropriate authorization."]},
+"ilheu-das-rolas":{name:"Ilhéu das Rolas",region:"South of São Tomé Island · Caué District",intro:"Visit the small island crossed by the Equator line.",description:"Ilhéu das Rolas lies south of São Tomé and is crossed by the Equator. The national tourism portal highlights its beaches, viewpoints and Equator marker. Reaching the islet requires a boat transfer, so schedules, sea conditions and arrangements must be confirmed ahead of time.",ideas:["Ask about boat transfer arrangements from the south coast.","Explore the Equator marker and island viewpoints.","Check walking conditions, weather and local guidance."]},
+"agua-ize":{name:"Roça Água Izé",region:"Southern / central coastal São Tomé",intro:"Explore an important chapter of the islands’ cocoa heritage.",description:"Roça Água Izé is a historic plantation site founded in the nineteenth century and associated with the early development of cocoa production in São Tomé. It offers a heritage-focused stop for visitors interested in the islands’ agricultural and social history.",ideas:["Include the plantation area in a cultural route.","Ask about local interpretation and community-led visits.","Combine with nearby southern coast viewpoints where practical."]},
+"roca-sundy":{name:"Roça Sundy",region:"Príncipe Island",intro:"Discover plantation heritage on the island of Príncipe.",description:"Roça Sundy is a former cocoa plantation on Príncipe. The national tourism portal describes the island’s plantation heritage and natural landscapes, making this a possible stop for visitors interested in local history and culture.",ideas:["Combine a heritage visit with time in Santo António.","Ask about transport and local guide arrangements.","Plan this as part of a wider Príncipe stay."]},
+"praia-banana":{name:"Praia Banana",region:"Príncipe Island",intro:"Explore one of Príncipe’s best-known coastal landscapes.",description:"Praia Banana is a well-known beach on Príncipe, recognized by the national tourism portal for its curved shoreline, clear water and tropical setting. Respect local conditions and seek guidance on safe swimming and access.",ideas:["Allow time for the beach and viewpoint.","Ask about transport from your accommodation.","Check weather, sea conditions and any local access guidance."]}
+};const slug=new URLSearchParams(location.search).get("place")||"lagoa-azul";const d=destinations[slug]||destinations["lagoa-azul"];document.title=d.name+" | CODEYSA-STP";document.querySelector("#destination-title").textContent=d.name;document.querySelector("#destination-heading").textContent=d.name;document.querySelector("#destination-intro").textContent=d.intro;document.querySelector("#destination-region").textContent=d.region;document.querySelector("#destination-description").textContent=d.description;document.querySelector("#destination-field").value=d.name;document.querySelector("#destination-ideas").innerHTML=d.ideas.map(x=>"<li>"+x+"</li>").join("");})();
+</script>
+<script src="app.js"></script>
+</body></html>
