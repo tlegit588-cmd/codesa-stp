@@ -115,6 +115,19 @@
 @media(max-width:760px){.tourism-planner{grid-template-columns:1fr}.tourism-plan-form{grid-template-columns:1fr}.tourism-plan-form .wide{grid-column:auto}.tourism-plan-form button{width:100%}}
 @media(max-width:520px){.tourism-category-grid,.tourism-guides{grid-template-columns:1fr}.tourism-category{min-height:0}}
 
+
+/* Featured destination and experience cards */
+.destination-section{padding:clamp(42px,6vw,76px) 0;background:#f6faf5}
+.destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
+.destination-card{display:flex;flex-direction:column;padding:22px;border:1px solid #dce8dc;border-radius:18px;background:#fff;box-shadow:0 8px 25px rgba(7,27,67,.05)}
+.destination-card .destination-region{color:#9b7600;font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.destination-card h3{margin:8px 0;color:#12452a}
+.destination-card p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.65}
+.destination-card a{margin-top:auto;padding-top:16px;color:#08752b;font-weight:850}
+.destination-note{margin-top:18px;color:var(--muted);font-size:.82rem}
+@media(max-width:850px){.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.destination-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -185,6 +198,18 @@
 <article class="tourism-category"><span class="category-icon">✈️</span><h3>Travel planning</h3><p>Bring together dates, transport, accommodation and activities in one enquiry.</p><a href="#trip-planner">Build my trip ↗</a></article>
 <article class="tourism-category"><span class="category-icon">🧳</span><h3>Practical travel tips</h3><p>Prepare for arrival with questions about timing, local movement and what to bring.</p><a href="#travel-guides">Read travel tips ↗</a></article>
 </div>
+</div></section>
+<section class="destination-section" id="featured-destinations"><div class="container">
+<div class="section-head"><span class="pill">Featured destinations</span><h2>Explore the islands, one experience at a time.</h2><p>Discover a selection of places across São Tomé and Príncipe. Choose a destination to include it in your personal trip enquiry.</p></div>
+<div class="destination-grid">
+<article class="destination-card"><span class="destination-region">Northern São Tomé</span><h3>Lagoa Azul</h3><p>A coastal lagoon known for its clear turquoise water and opportunities to enjoy the shoreline and marine environment.</p><a href="#trip-planner">Include Lagoa Azul in my trip ↗</a></article>
+<article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Pico Cão Grande</h3><p>An iconic volcanic rock formation rising dramatically above the southern landscape, a striking stop for nature and photography interests.</p><a href="#trip-planner">Ask about visiting ↗</a></article>
+<article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Ilhéu das Rolas</h3><p>A small island south of São Tomé, known for its beaches and the equator landmark. Travel arrangements should be checked before departure.</p><a href="#trip-planner">Plan an island visit ↗</a></article>
+<article class="destination-card"><span class="destination-region">Central São Tomé</span><h3>Roça Água Izé</h3><p>A historic cocoa plantation site that offers a window into the islands’ agricultural and cultural heritage.</p><a href="#trip-planner">Add a heritage stop ↗</a></article>
+<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Roça Sundy</h3><p>A historic plantation site on Príncipe, associated with the island’s cocoa-growing history and cultural heritage.</p><a href="#trip-planner">Plan a Príncipe experience ↗</a></article>
+<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Praia Banana</h3><p>A quiet beach framed by tropical vegetation, offering a coastal escape on Príncipe.</p><a href="#trip-planner">Include Praia Banana ↗</a></article>
+</div>
+<p class="destination-note">Destination descriptions are introductory. Access, local conditions, guides, transport and any required boat transfers should be confirmed before travel.</p>
 </div></section>
 <section class="section soft" id="travel-guides"><div class="container">
 <div class="section-head"><span class="pill">Travel inspiration &amp; advice</span><h2>Helpful guides before you go.</h2><p>Editorial topics to help visitors prepare. Ask CODEYSA-STP for assistance with details relevant to your own trip.</p></div>
