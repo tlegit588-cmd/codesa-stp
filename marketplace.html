@@ -115,6 +115,4 @@
  }
  button?.addEventListener("click",refresh);
  refresh();
-})();</script><script>
-(()=>{const form=document.getElementById("market-rfq-form");if(!form)return;const feedback=document.getElementById("rfq-feedback"),button=form.querySelector('button[type="submit"]');form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const data=Object.fromEntries(new FormData(form).entries());button.disabled=true;button.textContent="Submitting…";feedback.textContent="Sending your sourcing request securely…";feedback.className="form-note";try{const response=await fetch("/api/rfqs",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"Could not submit your request. Please try again.");form.reset();feedback.textContent=result.message||"Your request has been received.";feedback.className="form-note";}catch(error){feedback.textContent=error.message;feedback.className="form-note";}finally{button.disabled=false;button.textContent="Submit sourcing request ↗";}});})();
-</script></body></html>
+})();</script></body></html>
