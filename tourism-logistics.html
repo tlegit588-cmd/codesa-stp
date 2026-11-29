@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#252321">
+<meta name="description" content="Explore CODEYSA-STP vehicle hire enquiries, tourism transport and port logistics support in São Tomé and Príncipe.">
+<title>Tourism Transport & Logistics | CODEYSA-STP</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.service-hero{background:linear-gradient(120deg,rgba(5,54,25,.94),rgba(7,27,67,.88)),url('assets/gallery/1000073963.jpg') center/cover;color:#fff;padding:72px 0}
+.service-hero p{max-width:720px;color:#e4ecf4;font-size:1.08rem}
+.service-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.service-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.service-card img{width:100%;height:240px;object-fit:cover;display:block}
+.service-card-body{padding:24px}
+.service-card-body p{color:var(--muted)}
+.service-card-body ul{padding-left:20px;color:var(--muted)}
+.gallery-controls{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}
+.gallery-filter{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 17px;border-radius:999px;font-weight:800;cursor:pointer}
+.gallery-filter[aria-pressed="true"]{background:#075522;color:#fff;border-color:#075522}
+.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.photo-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.photo-item[hidden]{display:none}
+.photo-open{display:block;width:100%;padding:0;border:0;background:#eee;aspect-ratio:4/3;cursor:zoom-in;overflow:hidden}
+.photo-open img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}
+.photo-open:hover img{transform:scale(1.035)}
+.photo-caption{padding:13px 15px}
+.photo-caption strong{display:block}
+.photo-caption span{font-size:.86rem;color:var(--muted)}
+.viewer{display:none;position:fixed;inset:0;z-index:999;background:#080d0bed;align-items:center;justify-content:center;padding:22px}
+.viewer.open{display:flex}
+.viewer img{max-width:94vw;max-height:82vh;object-fit:contain}
+.viewer button{position:absolute;border:1px solid #ffffff66;background:#111b;color:white;width:44px;height:44px;border-radius:50%;font-size:25px;cursor:pointer}
+.viewer-close{top:16px;right:16px}.viewer-prev{left:16px}.viewer-next{right:16px}
+.viewer-caption{position:absolute;bottom:12px;color:white;text-align:center;left:60px;right:60px}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.process-step{padding:22px;border:1px solid var(--line);background:#fff;border-radius:18px}
+.process-step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff1b8;color:#675000;margin-bottom:14px}
+@media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.photo-grid,.process-grid{grid-template-columns:1fr}.service-hero{padding:54px 0}.photo-open{aspect-ratio:16/11}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>Tourism Transport • Vehicle Hire • Logistics</span><span>São Tomé &amp; Príncipe</span></div></div>
+<header><div class="container nav">
+<a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>TRAVEL · BUSINESS · INVESTMENT</small></span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="nav-links"><a href="index.html">Home</a><a href="marketplace.html">Marketplace</a><a href="travel.html">Travel &amp; Visa</a><a href="tourism-logistics.html" class="active">Tourism &amp; Logistics</a><a href="investment.html">Business &amp; Investment</a><a href="4tree.html">4Tree Agriculture</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<a class="nav-cta" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Request a service ↗</a>
+</div></header>
+<main>
+<section class="service-hero"><div class="container">
+<div class="breadcrumb"><a href="index.html">Home</a> / Tourism Transport &amp; Logistics</div>
+<div class="eyebrow">Move around. Move goods. Move forward.</div>
+<h1>Tourism transport &amp; logistics support.</h1>
+<p>Explore vehicle hire enquiries for visitors and practical logistics coordination enquiries for businesses operating in or connected with São Tomé &amp; Príncipe.</p>
+<div class="service-actions"><a class="btn btn-gold" href="#vehicle-enquiries">Explore vehicle options</a><a class="btn btn-outline" href="#logistics-enquiries">Discuss logistics support</a></div>
+</div></section>
+<section class="section" id="services"><div class="container">
+<div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
+<div class="service-grid">
+<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="contact.html?service=Vehicle%20Hire">Check vehicle availability ↗</a></div></article>
+<article class="service-card" id="logistics-enquiries"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment at a shipping terminal" loading="lazy"><div class="service-card-body"><span class="pill">Cargo &amp; operations</span><h3>Logistics service enquiries</h3><p>Discuss cargo movement, port-related coordination and logistics requirements for your operation.</p><ul><li>Freight and cargo coordination enquiries</li><li>Port and container handling requirements</li><li>Operational and delivery planning</li></ul><a class="btn btn-gold" href="contact.html?service=Logistics%20Support">Discuss logistics requirements ↗</a></div></article>
+</div></div></section>
+<section class="section soft"><div class="container">
+<div class="section-head"><span class="pill">Photo collection</span><h2>Vehicles &amp; logistics in focus.</h2><p>Browse the supplied photographs. Select an image to enlarge it, or filter the collection by category.</p></div>
+<div class="gallery-controls" role="group" aria-label="Filter photographs"><button class="gallery-filter" data-filter="all" aria-pressed="true">All photographs</button><button class="gallery-filter" data-filter="vehicles" aria-pressed="false">Tourism vehicles</button><button class="gallery-filter" data-filter="logistics" aria-pressed="false">Port logistics</button></div>
+<div class="photo-grid">
+<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — grey compact SUV"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Grey compact SUV</span></figcaption></figure>
+<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — silver Honda utility vehicle"><img src="assets/gallery/1000074186.jpg" alt="Silver Honda utility vehicle, rear view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Silver utility vehicle</span></figcaption></figure>
+<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — silver vehicle"><img src="assets/gallery/1000074031.jpg" alt="Silver passenger vehicle, front-side view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Silver vehicle</span></figcaption></figure>
+<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — black vehicle"><img src="assets/gallery/1000074030.jpg" alt="Black passenger vehicle, front-side view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Black vehicle</span></figcaption></figure>
+<figure class="photo-item" data-category="vehicles"><button class="photo-open" data-caption="Passenger vehicle — blue vehicle"><img src="assets/gallery/1000074041.jpg" alt="Blue passenger vehicle, front view" loading="lazy"></button><figcaption class="photo-caption"><strong>Passenger vehicle</strong><span>Blue vehicle</span></figcaption></figure>
+<figure class="photo-item" data-category="logistics"><button class="photo-open" data-caption="Port logistics — container handling"><img src="assets/gallery/1000073963.jpg" alt="Heavy container handler lifting a shipping container at a port" loading="lazy"></button><figcaption class="photo-caption"><strong>Port operations</strong><span>Container handling</span></figcaption></figure>
+<figure class="photo-item" data-category="logistics"><button class="photo-open" data-caption="Port logistics — handling equipment"><img src="assets/gallery/1000073962.jpg" alt="Rear view of container handling equipment at a port" loading="lazy"></button><figcaption class="photo-caption"><strong>Port operations</strong><span>Logistics equipment</span></figcaption></figure>
+</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><span class="pill">How to enquire</span><h2>A straightforward request process.</h2></div><div class="process-grid"><article class="process-step"><b>1</b><h3>Choose a service</h3><p>Select vehicle hire or logistics support and outline your requirement.</p></article><article class="process-step"><b>2</b><h3>Share your details</h3><p>Provide dates, locations, passenger or cargo details and preferred contact information.</p></article><article class="process-step"><b>3</b><h3>Confirm next steps</h3><p>Our team will review your enquiry and respond about availability, scope and arrangements.</p></article></div></div></section>
+<section class="section soft"><div class="container cta-band"><div><h2>Planning a trip or coordinating a shipment?</h2><p>Send CODEYSA-STP your requirements to start a conversation.</p></div><a class="btn btn-gold" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Submit an enquiry ↗</a></div></section>
+</main>
+<footer><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>TRAVEL · BUSINESS · INVESTMENT</small></span></a><p>Travel, relocation, business and investment enquiries in São Tomé &amp; Príncipe.</p></div><div><h3>Explore</h3><a href="travel.html">Travel &amp; Visa</a><a href="tourism-logistics.html">Tourism Transport &amp; Logistics</a><a href="investment.html">Business &amp; Investment</a></div><div><h3>Contact</h3><a href="tel:+23998670675">+239 986 706 75</a><a href="mailto:Codeysadenis@gmail.com">Codeysadenis@gmail.com</a></div></div><div class="footer-bottom">© <span data-year></span> CODEYSA-STP</div></div></footer>
+<div class="viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Photograph viewer"><button class="viewer-close" aria-label="Close">×</button><button class="viewer-prev" aria-label="Previous photograph">‹</button><img id="viewer-image" alt=""><button class="viewer-next" aria-label="Next photograph">›</button><div class="viewer-caption" id="viewer-caption"></div></div>
+<script src="app.js"></script>
+<script>
+(()=>{const filters=[...document.querySelectorAll('.gallery-filter')],items=[...document.querySelectorAll('.photo-item')];filters.forEach(f=>f.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===f)));items.forEach(i=>i.hidden=f.dataset.filter!=='all'&&i.dataset.category!==f.dataset.filter)}));
+const modal=document.getElementById('photo-viewer'),img=document.getElementById('viewer-image'),cap=document.getElementById('viewer-caption');let current=0,active=[],focusBack=null;
+function refresh(){active=[...document.querySelectorAll('.photo-item:not([hidden]) .photo-open')]}
+function show(n){refresh();if(!active.length)return;current=(n+active.length)%active.length;const b=active[current];img.src=b.querySelector('img').src;img.alt=b.querySelector('img').alt;cap.textContent=b.dataset.caption;modal.classList.add('open');document.body.style.overflow='hidden';modal.querySelector('.viewer-close').focus()}
+function close(){modal.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src');if(focusBack)focusBack.focus()}
+document.querySelectorAll('.photo-open').forEach(b=>b.addEventListener('click',()=>{focusBack=b;refresh();show(active.indexOf(b))}));modal.querySelector('.viewer-close').addEventListener('click',close);modal.querySelector('.viewer-prev').addEventListener('click',()=>show(current-1));modal.querySelector('.viewer-next').addEventListener('click',()=>show(current+1));modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+})();
+</script>
+</body></html>
