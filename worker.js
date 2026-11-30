@@ -255,6 +255,12 @@ async function route(request, env) {
     const rows=await env.DB.prepare("SELECT id,title,slug,excerpt,body,cover_image,category,author,published_at FROM tourism_blog_posts WHERE status='published' ORDER BY published_at DESC LIMIT 100").all();
     return json({posts:rows.results});
   }
+  if(path==="/api/tourism/booking-status" && method==="GET") {
+    const code=safeText(url.searchParams.get("code"),20),email=safeText(url.searchParams.get("email"),190).toLowerCase();
+    if(!/^BK-\\d{4,}$/.test(code)||!validEmail(email))return fail("Enter a valid booking reference and the booking email.");
+    const booking=await env.DB.prepare("SELECT b.booking_code,b.travel_date,b.travellers,b.total_price,b.currency,b.status,b.payment_status,p.title AS package_title,d.name AS destination_name FROM tourism_bookings b JOIN tourism_customers c ON c.id=b.customer_id JOIN tourism_packages p ON p.id=b.package_id JOIN tourism_destinations d ON d.id=b.destination_id WHERE b.booking_code=? AND lower(c.email)=?").bind(code,email).first();
+    return booking?json({booking}):fail("No booking matches that reference and email.",404);
+  }
   if(path==="/api/tourism/bookings" && method==="POST") {
     const wait=await rateLimit(env,request,"tourism-booking",8,3600); if(wait) return rateLimited(wait);
     const b=await body(request); if(!b) return fail("Enter your booking details.");
