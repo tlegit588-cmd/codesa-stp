@@ -80,17 +80,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          table_check="$(npx --yes wrangler@4 d1 execute codesa-marketplace --remote --command "SELECT name FROM sqlite_master WHERE type='table' AND name='tourism_destinations';")"
-          if echo "$table_check" | grep -q 'tourism_destinations'; then
+          schema_check="$(npx --yes wrangler@4 d1 execute codesa-marketplace --remote --command "SELECT CASE WHEN COUNT(*)=7 THEN 'TOURISM_SCHEMA_COMPLETE' WHEN COUNT(*)=0 THEN 'TOURISM_SCHEMA_ABSENT' ELSE 'TOURISM_SCHEMA_PARTIAL' END AS result FROM sqlite_master WHERE type='table' AND name IN ('tourism_destinations','tourism_packages','tourism_guides','tourism_customers','tourism_bookings','tourism_blog_posts','tourism_booking_sequence');")"
+          if echo "$schema_check" | grep -q 'TOURISM_SCHEMA_COMPLETE'; then
             column_check="$(npx --yes wrangler@4 d1 execute codesa-marketplace --remote --command "PRAGMA table_info(tourism_packages);")"
             if echo "$column_check" | grep -q 'seats_available'; then
-              echo "Tourism schema already exists; skipping non-idempotent migration."
+              echo "Complete tourism schema already exists; skipping non-idempotent migration."
             else
-              echo "::error::Partial tourism schema detected (destinations table exists but seats_available column is missing). Stop and reconcile manually; no schema changes were made."
+              echo "::error::Tourism schema is incomplete: seats_available is missing. No migration was attempted."
               exit 1
             fi
-          else
+          elif echo "$schema_check" | grep -q 'TOURISM_SCHEMA_ABSENT'; then
             npx --yes wrangler@4 d1 execute codesa-marketplace --remote --file=migrations/20261201_tourism_management.sql
+          else
+            echo "::error::Partial tourism schema detected. Stop and reconcile manually; no migration was attempted."
+            exit 1
           fi
 
       - name: Verify tourism seed records and marketplace tables
