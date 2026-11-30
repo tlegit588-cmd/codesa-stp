@@ -38,3 +38,8 @@ Follow [the tourism production cutover checklist](docs/TOURISM-PRODUCTION-CHECKL
 - Provider directory entries and business opportunity categories must not be presented as verified endorsements or guaranteed investment offers.
 - Visa and entry decisions are made by the relevant government authorities. Investment decisions require independent due diligence.
 - Keep credentials, private customer information and production secrets out of the repository.
+
+
+## Production deployment automation
+
+A guarded, manually triggered GitHub Actions workflow is available at `.github/workflows/tourism-production-cutover.yml`. Add repository Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **CODEYSA Tourism Production Cutover** from the Actions tab and enter the exact confirmation `DEPLOY-CODEYSA-TOURISM`. The workflow exports a pre-deployment D1 backup, detects an already-applied tourism schema before touching it, refuses a partial schema, applies the migration only when absent, deploys, and smoke-tests the tourism APIs and marketplace page. The backup artifact is retained for one day; download it to secure storage before its expiry. Supplier authentication, supplier CRUD, orders and payment flows still require the manual regression tests in the cutover checklist.
