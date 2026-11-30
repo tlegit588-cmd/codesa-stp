@@ -238,6 +238,48 @@ async function route(request, env) {
     const summary=await env.DB.prepare("SELECT ROUND(AVG(rating),1) AS average_rating,COUNT(*) AS review_count FROM product_reviews WHERE product_id=? AND status='published'").bind(productId).first();
     return json({reviews:rows.results,average_rating:summary.average_rating||0,review_count:summary.review_count||0});
   }
+
+  if(path==="/api/tourism/destinations" && method==="GET") {
+    const rows=await env.DB.prepare("SELECT * FROM tourism_destinations WHERE status='published' ORDER BY popularity DESC,name").all();
+    return json({destinations:rows.results.map(x=>({...x,highlights:JSON.parse(x.highlights||"[]")}))});
+  }
+  if(path==="/api/tourism/packages" && method==="GET") {
+    const rows=await env.DB.prepare("SELECT p.*,d.name AS destination_name,d.country FROM tourism_packages p JOIN tourism_destinations d ON d.id=p.destination_id WHERE p.status='active' AND d.status='published' ORDER BY p.rating DESC,p.title").all();
+    return json({packages:rows.results.map(x=>({...x,itinerary:JSON.parse(x.itinerary||"[]"),inclusions:JSON.parse(x.inclusions||"[]"),exclusions:JSON.parse(x.exclusions||"[]")}))});
+  }
+  if(path==="/api/tourism/guides" && method==="GET") {
+    const rows=await env.DB.prepare("SELECT id,name,specialty,languages,experience_years,photo_url,rating,tours_completed,availability,bio,certifications FROM tourism_guides ORDER BY rating DESC").all();
+    return json({guides:rows.results.map(x=>({...x,languages:JSON.parse(x.languages||"[]"),certifications:JSON.parse(x.certifications||"[]")}))});
+  }
+  if(path==="/api/tourism/blog" && method==="GET") {
+    const rows=await env.DB.prepare("SELECT id,title,slug,excerpt,body,cover_image,category,author,published_at FROM tourism_blog_posts WHERE status='published' ORDER BY published_at DESC LIMIT 100").all();
+    return json({posts:rows.results});
+  }
+  if(path==="/api/tourism/bookings" && method==="POST") {
+    const wait=await rateLimit(env,request,"tourism-booking",8,3600); if(wait) return rateLimited(wait);
+    const b=await body(request); if(!b) return fail("Enter your booking details.");
+    const packageId=safeText(b.package_id,80),name=safeText(b.full_name,120),email=safeText(b.email,190).toLowerCase(),phone=safeText(b.phone,50),nationality=safeText(b.nationality,100),date=safeText(b.travel_date,10),travellers=Number(b.travellers);
+    if(name.length<2||!validEmail(email)||phone.replace(/\D/g,"").length<7||nationality.length<2||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<=new Date().toISOString().slice(0,10)||!Number.isInteger(travellers)||travellers<1||travellers>20) return fail("Check the traveller details, future travel date and traveller count.");
+    const pkg=await env.DB.prepare("SELECT p.*,d.id AS dest_id FROM tourism_packages p JOIN tourism_destinations d ON d.id=p.destination_id WHERE p.id=? AND p.status='active' AND d.status='published'").bind(packageId).first();
+    if(!pkg) return fail("That package is no longer available.",404);
+    if(travellers>pkg.max_group_size||travellers>pkg.seats_available) return fail("Not enough seats remain for this group size.",409);
+    const customerId=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO tourism_customers(id,full_name,email,phone,nationality) VALUES(?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET full_name=excluded.full_name,phone=excluded.phone,nationality=excluded.nationality,updated_at=datetime('now')").bind(customerId,name,email,phone,nationality).run();
+    const customer=await env.DB.prepare("SELECT id FROM tourism_customers WHERE email=?").bind(email).first();
+    const seat=await env.DB.prepare("UPDATE tourism_packages SET seats_available=seats_available-?,updated_at=datetime('now') WHERE id=? AND seats_available>=? RETURNING seats_available").bind(travellers,packageId,travellers).first();
+    if(!seat) return fail("Those seats have just been booked. Please refresh availability.",409);
+    try {
+      const seq=await env.DB.prepare("UPDATE tourism_booking_sequence SET next_number=next_number+1 WHERE id=1 RETURNING next_number-1 AS booking_number").first();
+      const bookingCode="BK-"+String(seq.booking_number).padStart(4,"0"),id=crypto.randomUUID(),total=Number(pkg.price_per_person)*travellers;
+      await env.DB.prepare("INSERT INTO tourism_bookings(id,booking_code,package_id,destination_id,customer_id,travel_date,travellers,unit_price,total_price,currency,status,payment_status,special_requests) VALUES(?,?,?,?,?,?,?,?,?,?,'Pending','Pending',?)").bind(id,bookingCode,packageId,pkg.dest_id,customer.id,date,travellers,pkg.price_per_person,total,pkg.currency,safeText(b.special_requests,1500)).run();
+      await env.DB.prepare("UPDATE tourism_customers SET total_bookings=(SELECT COUNT(*) FROM tourism_bookings WHERE customer_id=? AND status<>'Cancelled'),total_spent=(SELECT COALESCE(SUM(total_price),0) FROM tourism_bookings WHERE customer_id=? AND status='Confirmed'),last_trip=(SELECT MAX(travel_date) FROM tourism_bookings WHERE customer_id=? AND status<>'Cancelled'),updated_at=datetime('now') WHERE id=?").bind(customer.id,customer.id,customer.id,customer.id).run();
+      await notifyAdmins(env,"message","New tourism booking",bookingCode+" — "+name+" · "+pkg.title,null);
+      return json({ok:true,id,booking_code:bookingCode,total_price:total,currency:pkg.currency,status:"Pending",message:"Booking request received. CODEYSA will confirm availability and payment."},201);
+    } catch(e) {
+      await env.DB.prepare("UPDATE tourism_packages SET seats_available=seats_available+? WHERE id=?").bind(travellers,packageId).run();
+      throw e;
+    }
+  }
   const user=await requireUser(request,env); if(!user) return fail("Please sign in.",401);
   if(path==="/api/notifications" && method==="GET") {
     const rows=await env.DB.prepare("SELECT id,type,title,message,order_id,read_at,created_at FROM notifications WHERE recipient_id=? ORDER BY created_at DESC LIMIT 50").bind(user.id).all();
@@ -360,6 +402,82 @@ async function route(request, env) {
   }
   if(path.startsWith("/api/admin/")) {
     if(user.role!=="admin") return fail("Administrator access required.",403);
+    if(path==="/api/admin/tourism/dashboard" && method==="GET") {
+      const [bookings,revenue,packages,travellers,capacity,used,recent,upcoming,monthly]=await Promise.all([
+        env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_bookings WHERE status<>'Cancelled'").first(),
+        env.DB.prepare("SELECT COALESCE(SUM(total_price),0) AS n FROM tourism_bookings WHERE status='Confirmed'").first(),
+        env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_packages WHERE status='active'").first(),
+        env.DB.prepare("SELECT COALESCE(SUM(travellers),0) AS n FROM tourism_bookings WHERE status<>'Cancelled'").first(),
+        env.DB.prepare("SELECT COALESCE(SUM(total_seats),0) AS n FROM tourism_packages WHERE status='active'").first(),
+        env.DB.prepare("SELECT COALESCE(SUM(total_seats-seats_available),0) AS n FROM tourism_packages WHERE status='active'").first(),
+        env.DB.prepare("SELECT b.*,c.full_name,c.email,p.title AS package_title,d.name AS destination_name FROM tourism_bookings b JOIN tourism_customers c ON c.id=b.customer_id JOIN tourism_packages p ON p.id=b.package_id JOIN tourism_destinations d ON d.id=b.destination_id ORDER BY b.created_at DESC LIMIT 8").all(),
+        env.DB.prepare("SELECT b.booking_code,b.travel_date,b.travellers,c.full_name,p.title AS package_title,d.name AS destination_name FROM tourism_bookings b JOIN tourism_customers c ON c.id=b.customer_id JOIN tourism_packages p ON p.id=b.package_id JOIN tourism_destinations d ON d.id=b.destination_id WHERE b.status='Confirmed' AND b.travel_date>=date('now') ORDER BY b.travel_date LIMIT 8").all(),
+        env.DB.prepare("SELECT strftime('%Y-%m',created_at) AS month,COUNT(*) AS total FROM tourism_bookings WHERE created_at>=date('now','-5 months','start of month') GROUP BY month ORDER BY month").all()
+      ]);
+      return json({stats:{bookings:bookings.n,revenue:revenue.n,active_tours:packages.n,travellers:travellers.n,occupancy:capacity.n?Math.round(used.n/capacity.n*100):0},recent:recent.results,upcoming:upcoming.results,monthly:monthly.results});
+    }
+    if(path==="/api/admin/tourism/bookings" && method==="GET") {
+      const status=url.searchParams.get("status")||"all",q=safeText(url.searchParams.get("q"),100),binds=[];
+      let sql="SELECT b.*,c.full_name,c.email,c.phone,c.nationality,p.title AS package_title,d.name AS destination_name,g.name AS guide_name FROM tourism_bookings b JOIN tourism_customers c ON c.id=b.customer_id JOIN tourism_packages p ON p.id=b.package_id JOIN tourism_destinations d ON d.id=b.destination_id LEFT JOIN tourism_guides g ON g.id=b.guide_id WHERE 1=1";
+      if(status!=="all"){sql+=" AND b.status=?";binds.push(status);}if(q){sql+=" AND (c.full_name LIKE ? OR b.booking_code LIKE ?)";binds.push("%"+q+"%","%"+q+"%");}
+      const rows=await env.DB.prepare(sql+" ORDER BY b.created_at DESC LIMIT 500").bind(...binds).all();return json({bookings:rows.results});
+    }
+    if(path.startsWith("/api/admin/tourism/bookings/") && method==="POST") {
+      const id=decodeURIComponent(path.split("/").pop()||""),b=await body(request),item=await env.DB.prepare("SELECT * FROM tourism_bookings WHERE id=?").bind(id).first();
+      if(!item)return fail("Booking not found.",404);
+      if(b?.status==="Confirmed" && item.status==="Pending") await env.DB.prepare("UPDATE tourism_bookings SET status='Confirmed',updated_at=datetime('now') WHERE id=?").bind(id).run();
+      else if(b?.status==="Cancelled" && item.status!=="Cancelled") {
+        await env.DB.prepare("UPDATE tourism_bookings SET status='Cancelled',payment_status=CASE WHEN payment_status='Paid' THEN 'Refunded' ELSE payment_status END,updated_at=datetime('now') WHERE id=?").bind(id).run();
+        await env.DB.prepare("UPDATE tourism_packages SET seats_available=MIN(total_seats,seats_available+?),updated_at=datetime('now') WHERE id=?").bind(item.travellers,item.package_id).run();
+      } else if(b?.payment_status==="Paid" && item.status!=="Cancelled") await env.DB.prepare("UPDATE tourism_bookings SET payment_status='Paid',updated_at=datetime('now') WHERE id=?").bind(id).run();
+      else return fail("That booking transition is not allowed.",409);
+      await env.DB.prepare("UPDATE tourism_customers SET total_bookings=(SELECT COUNT(*) FROM tourism_bookings WHERE customer_id=? AND status<>'Cancelled'),total_spent=(SELECT COALESCE(SUM(total_price),0) FROM tourism_bookings WHERE customer_id=? AND status='Confirmed'),updated_at=datetime('now') WHERE id=?").bind(item.customer_id,item.customer_id,item.customer_id).run();
+      await audit(env,user.id,"tourism.booking.update","tourism_booking",id,String(b.status||b.payment_status));return json({ok:true,message:"Booking updated."});
+    }
+    if(path==="/api/admin/tourism/customers" && method==="GET") {
+      const q=safeText(url.searchParams.get("q"),100),term=q?"%"+q+"%":"";
+      const rows=await env.DB.prepare("SELECT c.*,CASE WHEN total_spent>=5000 THEN 'Platinum' WHEN total_spent>=2000 THEN 'Gold' WHEN total_spent>=750 THEN 'Silver' ELSE 'Bronze' END AS loyalty_tier FROM tourism_customers c WHERE (?='' OR full_name LIKE ? OR email LIKE ?) ORDER BY total_spent DESC LIMIT 500").bind(q,term,term).all();return json({customers:rows.results});
+    }
+    if(path==="/api/admin/tourism/reports" && method==="GET") {
+      const [monthly,categories,destinations,guides,summary]=await Promise.all([
+        env.DB.prepare("SELECT strftime('%Y-%m',created_at) AS month,COUNT(*) AS bookings,COALESCE(SUM(CASE WHEN status='Confirmed' THEN total_price ELSE 0 END),0) AS revenue FROM tourism_bookings WHERE created_at>=date('now','-11 months','start of month') GROUP BY month ORDER BY month").all(),
+        env.DB.prepare("SELECT p.category,COUNT(b.id) AS bookings FROM tourism_packages p LEFT JOIN tourism_bookings b ON b.package_id=p.id AND b.status<>'Cancelled' GROUP BY p.category ORDER BY bookings DESC").all(),
+        env.DB.prepare("SELECT d.name,COUNT(b.id) AS bookings,COALESCE(SUM(CASE WHEN b.status='Confirmed' THEN b.total_price ELSE 0 END),0) AS revenue FROM tourism_destinations d LEFT JOIN tourism_bookings b ON b.destination_id=d.id AND b.status<>'Cancelled' GROUP BY d.id ORDER BY bookings DESC LIMIT 10").all(),
+        env.DB.prepare("SELECT name,rating,tours_completed FROM tourism_guides ORDER BY tours_completed DESC,rating DESC LIMIT 10").all(),
+        env.DB.prepare("SELECT COUNT(*) AS bookings,COALESCE(SUM(CASE WHEN status='Confirmed' THEN total_price ELSE 0 END),0) AS revenue,COALESCE(AVG(total_price),0) AS average FROM tourism_bookings WHERE status<>'Cancelled'").first()
+      ]);return json({monthly:monthly.results,categories:categories.results,destinations:destinations.results,guides:guides.results,summary});
+    }
+    if(path==="/api/admin/tourism/destinations" && method==="GET") {const rows=await env.DB.prepare("SELECT * FROM tourism_destinations ORDER BY created_at DESC").all();return json({destinations:rows.results.map(x=>({...x,highlights:JSON.parse(x.highlights||"[]")}))});}
+    if(path==="/api/admin/tourism/packages" && method==="GET") {const rows=await env.DB.prepare("SELECT p.*,d.name AS destination_name FROM tourism_packages p JOIN tourism_destinations d ON d.id=p.destination_id ORDER BY p.created_at DESC").all();return json({packages:rows.results.map(x=>({...x,itinerary:JSON.parse(x.itinerary||"[]"),inclusions:JSON.parse(x.inclusions||"[]"),exclusions:JSON.parse(x.exclusions||"[]")}))});}
+    if(path==="/api/admin/tourism/guides" && method==="GET") {const rows=await env.DB.prepare("SELECT * FROM tourism_guides ORDER BY name").all();return json({guides:rows.results.map(x=>({...x,languages:JSON.parse(x.languages||"[]"),certifications:JSON.parse(x.certifications||"[]")}))});}
+    if(path==="/api/admin/tourism/blog" && method==="GET") {const rows=await env.DB.prepare("SELECT * FROM tourism_blog_posts ORDER BY created_at DESC").all();return json({posts:rows.results});}
+    if(path.startsWith("/api/admin/tourism/") && ["POST","PUT","DELETE"].includes(method)) {
+      const parts=path.split("/").filter(Boolean),resource=parts[3],id=parts[4]?decodeURIComponent(parts[4]):"",b=await body(request);
+      const cfgs={
+        destinations:{table:"tourism_destinations",fields:["name","country","category","rating","popularity","price_from","currency","duration","best_season","image_url","description","highlights","best_time","status"],required:["name","country","category"],json:["highlights"]},
+        packages:{table:"tourism_packages",fields:["title","destination_id","category","duration_days","duration_nights","price_per_person","currency","max_group_size","rating","image_url","description","itinerary","inclusions","exclusions","transport_included","accommodation_included","meals_included","guide_included","activities_included","total_seats","status"],required:["title","destination_id","category","duration_days","price_per_person"],json:["itinerary","inclusions","exclusions"]},
+        guides:{table:"tourism_guides",fields:["name","specialty","languages","experience_years","phone","email","photo_url","rating","tours_completed","availability","bio","certifications"],required:["name","specialty"],json:["languages","certifications"]},
+        blog:{table:"tourism_blog_posts",fields:["title","slug","excerpt","body","cover_image","category","author","status","published_at"],required:["title","slug","body"],json:[]}
+      };
+      const cfg=cfgs[resource];if(!cfg)return fail("Unknown tourism resource.",404);
+      if(method==="DELETE") {
+        if(!id)return fail("Record ID required.");
+        if(resource==="packages"){const active=await env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_bookings WHERE package_id=? AND status<>'Cancelled'").bind(id).first();if(active.n)return fail("This package has active bookings. Set it inactive instead.",409);}
+        const deleted=await env.DB.prepare("DELETE FROM "+cfg.table+" WHERE id=?").bind(id).run();if(!deleted.meta?.changes)return fail("Record not found.",404);
+        await audit(env,user.id,"tourism."+resource+".delete",resource,id,"Record deleted");return json({ok:true});
+      }
+      if(!b||typeof b!=="object")return fail("Provide record details.");
+      for(const field of cfg.required)if(b[field]===undefined||b[field]===null||b[field]==="")return fail("Required field missing: "+field);
+      const values=cfg.fields.map(f=>cfg.json.includes(f)?JSON.stringify(Array.isArray(b[f])?b[f]:[]):(typeof b[f]==="boolean"?(b[f]?1:0):b[f]??""));
+      if(resource==="packages"&&(!Number.isFinite(Number(b.price_per_person))||Number(b.price_per_person)<=0||!Number.isInteger(Number(b.duration_days))||Number(b.duration_days)<1))return fail("Enter a valid package price and duration.");
+      if(resource==="guides"&&b.email&&!validEmail(b.email))return fail("Enter a valid guide email.");
+      if(resource==="blog"&&b.status==="published"&&!b.published_at)values[cfg.fields.indexOf("published_at")]=new Date().toISOString().slice(0,19).replace("T"," ");
+      if(method==="POST"){const newId=crypto.randomUUID(),cols=["id",...cfg.fields];await env.DB.prepare("INSERT INTO "+cfg.table+"("+cols.join(",")+") VALUES("+cols.map(()=>"?").join(",")+")").bind(newId,...values).run();await audit(env,user.id,"tourism."+resource+".create",resource,newId,"Record created");return json({ok:true,id:newId},201);}
+      if(!id)return fail("Record ID required.");
+      const result=await env.DB.prepare("UPDATE "+cfg.table+" SET "+cfg.fields.map(f=>f+"=?").join(",")+",updated_at=datetime('now') WHERE id=?").bind(...values,id).run();
+      if(!result.meta?.changes)return fail("Record not found.",404);await audit(env,user.id,"tourism."+resource+".update",resource,id,"Record updated");return json({ok:true,id});
+    }
+
     if(path==="/api/admin/support-cases" && method==="GET") {
       const status=url.searchParams.get("status")||"all";
       const base="SELECT c.id,c.reference,c.order_id,c.opened_by,c.reporter_role,c.category,c.subject,c.description,c.status,c.resolution_note,c.resolved_at,c.created_at,c.updated_at,o.reference AS order_reference,o.product,o.buyer_name,o.supplier_id,bu.name AS reporter_name,sp.business_name AS supplier_name FROM support_cases c JOIN orders o ON o.id=c.order_id JOIN users bu ON bu.id=c.opened_by LEFT JOIN supplier_profiles sp ON sp.user_id=o.supplier_id";
