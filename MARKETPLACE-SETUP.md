@@ -1,22 +1,30 @@
-# CODEYSA-STP Marketplace API — Sprint 2
+# CODEYSA-STP Marketplace and Worker Operations
 
-This sprint adds buyer/supplier account UI and a Cloudflare Worker API backed by D1.
+This repository now contains the marketplace, buyer/supplier account interfaces, administration tools and the Cloudflare Worker API. This document replaces the original Sprint 2 setup notes.
 
-## Files
-- `worker.js`: same-origin API, password hashing with PBKDF2-SHA-256, opaque random sessions stored as SHA-256 hashes, HttpOnly/Secure/SameSite cookies, role checks.
-- `schema.sql`: D1 tables for users, sessions, supplier profiles and products.
-- `account.html` / `account.js`: sign-in, registration, supplier profile and product submission UI.
+## Main components
+- `worker.js` — same-origin API, authentication/session handling, marketplace, admin and enquiry endpoints.
+- `schema.sql` — consolidated schema for a fresh D1 database.
+- `migrations/` and the root `SPRINT-*-MIGRATION.sql` files — incremental changes for existing databases. These are migration history, not files to execute as a batch.
+- `account.html` / `account.js` — buyer and supplier account experience.
+- `admin.html` / `admin.js` — administration and review workflows.
+- `marketplace.html` — public product discovery and sourcing requests.
 
-## Required Cloudflare setup before accounts can work
-1. Create a Cloudflare D1 database named `codesa-marketplace`.
-2. In D1 Console, run the complete contents of `schema.sql`.
-3. Configure the existing Worker to use `worker.js` as its entry point and bind the D1 database as `DB`.
-4. Bind the existing static asset service as `ASSETS` (or adapt the final fallback in `worker.js` to your current static hosting setup).
-5. Deploy and test `/api/health`, then register a buyer and a supplier.
+## Cloudflare configuration
+`wrangler.jsonc` defines the Worker entry point, static asset directory, `ASSETS` binding and D1 database binding `DB`.
 
-Do not expose an admin registration option. The first administrator must be provisioned directly in D1 by a trusted operator after deployment; do not promote a public account through a browser form.
+Before deploying:
+1. Confirm the configured D1 database is the intended environment.
+2. Back up the database.
+3. Check migration history and apply only migrations that have not already been applied.
+4. Deploy the Worker and static assets.
+5. Verify health, sign-in, supplier application, product publication, buyer enquiry and administrator workflows.
 
-## Important production hardening before public launch
-Add email verification and password reset, rate limiting / abuse protection, audit logging, admin bootstrap procedure, and backups. Supplier accounts are pending until an administrator activates them. Product submissions are pending; the admin product-review screen and publish endpoint are Sprint 3.
+## Database safety
+- Use `schema.sql` only when creating a new database from scratch.
+- For an existing database, apply the appropriate outstanding incremental migration(s), not the consolidated schema on top of an already populated database.
+- Never rerun an `ALTER TABLE` migration that has already succeeded.
+- Keep administrator credentials and secrets outside source control.
 
-The static marketplace remains a showcase until real suppliers and approved product records exist. Never advertise unverified listings as live inventory.
+## Public listing rules
+Supplier accounts and product submissions are subject to review. Only published products should be visible in the public marketplace. Buyer sourcing requests are enquiries and do not guarantee stock, pricing, delivery or a supplier match.
