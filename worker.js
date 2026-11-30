@@ -176,6 +176,22 @@ async function route(request, env) {
     await env.DB.prepare("INSERT INTO whatsapp_leads (id,visitor_name,email,phone,service,message,source_page,details_json,status) VALUES (?,?,?,?,?,?,?,?,'new')").bind(id,name,email,phone,service,message,sourcePage,details).run();
     return json({ok:true,id},201);
   }
+  if (path==="/api/tourism-provider-applications" && method==="POST") {
+    const wait=await rateLimit(env,request,"tourism-provider-application",8,3600); if(wait) return rateLimited(wait);
+    const b=await body(request); if(!b || typeof b!=="object") return fail("Invalid application details.");
+    if(safeText(b.website_trap,180)) return fail("Application could not be accepted.",400);
+    const contact=safeText(b.contact_person,120),business=safeText(b.business_name,160),phone=safeText(b.phone,60);
+    const email=safeText(b.email,190).toLowerCase(),category=safeText(b.provider_category,120);
+    const area=safeText(b.operating_area,160),website=safeText(b.website,300),licence=safeText(b.licence_status,100);
+    const description=safeText(b.service_description,3000),additional=safeText(b.additional_info,2000);
+    if(contact.length<2||business.length<2||phone.replace(/\\D/g,"").length<5||!category||description.length<10) return fail("Complete the required contact, business, phone, category and service description fields.");
+    if(email&&!validEmail(email)) return fail("Enter a valid email address.");
+    if(website){try{const u=new URL(website);if(u.protocol!=="https:"||!u.hostname||u.username||u.password)return fail("Website links must use HTTPS.");}catch{return fail("Enter a valid HTTPS website or social profile URL.");}}
+    const id=crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO tourism_provider_applications (id,contact_person,business_name,phone,email,provider_category,operating_area,website,licence_status,service_description,additional_info) VALUES (?,?,?,?,?,?,?,?,?,?,?)").bind(id,contact,business,phone,email,category,area,website,licence,description,additional).run();
+    await notifyAdmins(env,"tourism_provider_application","New tourism provider application",business+" submitted a provider application.");
+    return json({ok:true,id,message:"Provider application received for administrator review."},201);
+  }
   if (path==="/api/rfqs" && method==="POST") {
     const wait=await rateLimit(env,request,"rfq",10,3600);
     if(wait) return rateLimited(wait);
@@ -621,6 +637,22 @@ async function route(request, env) {
       await env.DB.prepare("UPDATE products SET status=? WHERE id=?").bind(b.status,id).run();
       await audit(env,user.id,"product."+b.status,"product",id,note||("Moderation status set to "+b.status+" for "+product.name));
       return json({ok:true,message:b.status==="published"?"Product verified and published.":b.status==="rejected"?"Product rejected with reason recorded.":"Product returned to pending review."});
+    }
+    if(path==="/api/admin/tourism-provider-applications" && method==="GET") {
+      const status=url.searchParams.get("status")||"all";
+      const base="SELECT id,contact_person,business_name,phone,email,provider_category,operating_area,website,licence_status,service_description,additional_info,status,admin_note,reviewed_at,created_at,updated_at FROM tourism_provider_applications";
+      const rows=status==="all"?await env.DB.prepare(base+" ORDER BY created_at DESC LIMIT 300").all():await env.DB.prepare(base+" WHERE status=? ORDER BY created_at DESC LIMIT 300").bind(status).all();
+      const counts=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) AS pending,SUM(CASE WHEN status IN ('approved','published') THEN 1 ELSE 0 END) AS approved FROM tourism_provider_applications").first();
+      return json({applications:rows.results,stats:{total:counts.total||0,pending:counts.pending||0,approved:counts.approved||0}});
+    }
+    if(path.startsWith("/api/admin/tourism-provider-applications/") && method==="POST") {
+      const id=decodeURIComponent(path.split("/").pop()||""),b=await body(request);
+      if(!["pending","approved","rejected","published","unpublished"].includes(b?.status)) return fail("Choose a valid provider application status.");
+      const note=safeText(b.admin_note,1200);
+      const result=await env.DB.prepare("UPDATE tourism_provider_applications SET status=?,admin_note=?,reviewed_by=?,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE id=?").bind(b.status,note,user.id,id).run();
+      if(!result.meta?.changes) return fail("Tourism provider application not found.",404);
+      await audit(env,user.id,"tourism_provider."+b.status,"tourism_provider_application",id,note||"Provider application status updated");
+      return json({ok:true,message:"Provider application updated to "+b.status+"."});
     }
     if(path==="/api/admin/suppliers" && method==="GET") {
       const rows=await env.DB.prepare("SELECT u.id,u.name,u.email,u.status,u.created_at,p.business_name,p.country,p.description,p.phone,p.website,p.verification_note,p.verified_at FROM users u LEFT JOIN supplier_profiles p ON p.user_id=u.id WHERE u.role='supplier' ORDER BY u.created_at DESC").all();
