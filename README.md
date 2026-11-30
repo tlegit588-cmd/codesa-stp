@@ -6,6 +6,7 @@ CODEYSA-STP is a multi-page website and marketplace for travel, visa and relocat
 - `index.html` — overview, announcements, currency converter and service finder
 - `travel.html` — travel, visa and relocation guidance
 - `tourism-logistics.html` — destinations, trip planning, vehicle hire and tourism resources
+- `tourism-app.html` — responsive tourism management workspace, package catalogue, bookings, guides, customer records, reports and blog
 - `destination.html` — destination details and enquiries
 - `tourism-partners.html` — tourism provider applications
 - `investment.html` — business and investment opportunity directory
@@ -17,14 +18,15 @@ CODEYSA-STP is a multi-page website and marketplace for travel, visa and relocat
 - `app.js` — public interactions and form handling
 - `account.html` / `account.js` — buyer and supplier account interface
 - `admin.html` / `admin.js` — administration interface
-- `worker.js` — Cloudflare Worker API
+- `worker.js` — Cloudflare Worker API, authentication, booking and admin CRUD endpoints
+- `tourism-app.js` / `tourism-app.css` — tourism management application
 - `schema.sql` and `migrations/` — D1 schema and additive migrations
 - `wrangler.jsonc` — Worker, static asset and D1 configuration
 
 ## Deployment
 The project is configured for Cloudflare Workers with static assets served from the repository root and a D1 binding named `DB`. Review `wrangler.jsonc`, apply only migrations that have not already been run in the target database, and deploy the Worker using Wrangler.
 
-Do not re-run additive SQL migrations against a database where they have already been applied. Back up the D1 database before production schema changes.
+For the tourism management application, apply `migrations/20261201_tourism_management.sql` once to the configured D1 database, for example: `npx wrangler d1 execute codesa-marketplace --remote --file=migrations/20261201_tourism_management.sql`. Confirm the target database and take a backup first. Do not re-run additive SQL migrations against a database where they have already been applied. Back up the D1 database before production schema changes.
 
 ## Important operating notes
 - Supplier products and tourism providers must pass the applicable administrator review/publication process before appearing publicly.
