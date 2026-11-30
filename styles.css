@@ -411,11 +411,6 @@ footer{background:#191817;border-top:2px solid #b87945}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #b87945;outline-offset:3px}
 .floating-whatsapp{background:#25D366}
 @media(max-width:900px){.nav-links{background:#252321}}
-/* Agriculture page uses CODEYSA identity, not national palette */
-:root{--tree:#34302b;--tree2:#72513a;--leaf:#eee5da;--sun:#b87945}
-.tree-hero{background:linear-gradient(120deg,#252321,#72513a)!important}
-
-
 /* Final page-specific brand consistency overrides */
 .market-hero{background:linear-gradient(120deg,#252321 0%,#40372f 58%,#72513a 100%)!important}
 .market-kicker,.market-copy h1 em{color:#e3bd91!important}
