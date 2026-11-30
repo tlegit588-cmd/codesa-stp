@@ -52,8 +52,8 @@ function openRecord(resource,item={}) {
   const cls=wide?"wide":"";
   if(type==="checkbox")return '<label class="'+cls+'"><input name="'+key+'" type="checkbox" '+(value?"checked":"")+'>'+label+'</label>';
   if(type==="select"){
-   const raw=typeof opts==="function"?opts():opts;
-   const choices=raw.includes("|")?raw.split("|").reduce((a,v,i,arr)=>{if(i%2===0)a.push([v,arr[i+1]||v]);return a},[]):raw.split("|").map(v=>[v,v]);
+   const dynamic=typeof opts==="function",raw=dynamic?opts():opts;
+   const choices=dynamic?raw.split("|").reduce((a,v,i,arr)=>{if(i%2===0)a.push([v,arr[i+1]||v]);return a},[]):raw.split("|").map(v=>[v,v]);
    return '<label class="'+cls+'">'+label+'<select name="'+key+'">'+choices.map(([v,l])=>'<option value="'+esc(v)+'" '+(String(value)===v?"selected":"")+'>'+esc(l)+'</option>').join("")+'</select></label>';
   }
   if(type==="textarea")return '<label class="'+cls+'">'+label+'<textarea name="'+key+'" placeholder="'+(key==="itinerary"?"Day itinerary JSON":"")+'">'+esc(value)+'</textarea></label>';
