@@ -192,7 +192,6 @@ header{background:rgba(37,35,33,.97)}
 @media(max-width:900px){.field-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.field-video{grid-template-columns:1fr}}
 @media(max-width:520px){.field-gallery{gap:10px}.field-card img{height:155px}.field-card figcaption{padding:11px}.field-card figcaption strong{font-size:.88rem}.field-card figcaption span{font-size:.76rem}.field-video{padding:14px}}
 
-/* CODEYSA VIP SALON — premium orange, charcoal and warm-neutral experience */
 /* Clear blue hyperlink styling for all footer navigation and contact links */
 footer .footer-grid a:not(.brand),
 footer .footer-grid a:not(.brand):visited{
