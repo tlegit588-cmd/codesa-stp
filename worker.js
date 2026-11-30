@@ -649,6 +649,10 @@ async function route(request, env) {
       const id=decodeURIComponent(path.split("/").pop()||""),b=await body(request);
       if(!["pending","approved","rejected","published","unpublished"].includes(b?.status)) return fail("Choose a valid provider application status.");
       const note=safeText(b.admin_note,1200);
+      const existing=await env.DB.prepare("SELECT status FROM tourism_provider_applications WHERE id=?").bind(id).first();
+      if(!existing) return fail("Tourism provider application not found.",404);
+      if(b.status==="published" && !["approved","published","unpublished"].includes(existing.status)) return fail("Approve the application before publishing the provider.",409);
+      if(b.status==="unpublished" && existing.status!=="published") return fail("Only a published provider can be unpublished.",409);
       const result=await env.DB.prepare("UPDATE tourism_provider_applications SET status=?,admin_note=?,reviewed_by=?,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE id=?").bind(b.status,note,user.id,id).run();
       if(!result.meta?.changes) return fail("Tourism provider application not found.",404);
       await audit(env,user.id,"tourism_provider."+b.status,"tourism_provider_application",id,note||"Provider application status updated");
