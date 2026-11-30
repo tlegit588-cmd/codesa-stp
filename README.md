@@ -28,6 +28,10 @@ The project is configured for Cloudflare Workers with static assets served from 
 
 For the tourism management application, apply `migrations/20261201_tourism_management.sql` once to the configured D1 database, for example: `npx wrangler d1 execute codesa-marketplace --remote --file=migrations/20261201_tourism_management.sql`. Confirm the target database and take a backup first. Do not re-run additive SQL migrations against a database where they have already been applied. Back up the D1 database before production schema changes.
 
+## Production verification
+
+Follow [the tourism production cutover checklist](docs/TOURISM-PRODUCTION-CHECKLIST.md) before deploying the tourism workspace or retiring legacy tourism pages. The checklist includes a D1 backup, one-time migration checks, deployment verification, tourism workflow tests and marketplace/supplier regression tests.
+
 ## Important operating notes
 - Supplier products and tourism providers must pass the applicable administrator review/publication process before appearing publicly.
 - A WhatsApp handoff is an enquiry, not a confirmed booking, order, supplier match or service commitment.
