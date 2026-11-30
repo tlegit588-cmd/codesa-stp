@@ -462,7 +462,7 @@ async function route(request, env) {
       const cfg=cfgs[resource];if(!cfg)return fail("Unknown tourism resource.",404);
       if(method==="DELETE") {
         if(!id)return fail("Record ID required.");
-        if(resource==="packages"){const active=await env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_bookings WHERE package_id=? AND status<>'Cancelled'").bind(id).first();if(active.n)return fail("This package has active bookings. Set it inactive instead.",409);}
+        if(resource==="packages"){const linked=await env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_bookings WHERE package_id=?").bind(id).first();if(linked.n)return fail("This package has booking history. Set it inactive instead.",409);}if(resource==="destinations"){const linked=await env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_packages WHERE destination_id=?").bind(id).first();if(linked.n)return fail("This destination has tour packages. Move or archive those packages first.",409);}if(resource==="guides"){const linked=await env.DB.prepare("SELECT COUNT(*) AS n FROM tourism_bookings WHERE guide_id=?").bind(id).first();if(linked.n)return fail("This guide is assigned to booking history and cannot be deleted.",409);}
         const deleted=await env.DB.prepare("DELETE FROM "+cfg.table+" WHERE id=?").bind(id).run();if(!deleted.meta?.changes)return fail("Record not found.",404);
         await audit(env,user.id,"tourism."+resource+".delete",resource,id,"Record deleted");return json({ok:true});
       }
