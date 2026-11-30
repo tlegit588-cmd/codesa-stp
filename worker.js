@@ -176,6 +176,10 @@ async function route(request, env) {
     await env.DB.prepare("INSERT INTO whatsapp_leads (id,visitor_name,email,phone,service,message,source_page,details_json,status) VALUES (?,?,?,?,?,?,?,?,'new')").bind(id,name,email,phone,service,message,sourcePage,details).run();
     return json({ok:true,id},201);
   }
+  if (path==="/api/tourism-providers" && method==="GET") {
+    const rows=await env.DB.prepare("SELECT id,business_name,provider_category,operating_area,website,service_description,phone FROM tourism_provider_applications WHERE status='published' ORDER BY updated_at DESC LIMIT 100").all();
+    return json({providers:rows.results});
+  }
   if (path==="/api/tourism-provider-applications" && method==="POST") {
     const wait=await rateLimit(env,request,"tourism-provider-application",8,3600); if(wait) return rateLimited(wait);
     const b=await body(request); if(!b || typeof b!=="object") return fail("Invalid application details.");
