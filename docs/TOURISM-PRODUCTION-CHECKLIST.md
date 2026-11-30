@@ -2,6 +2,22 @@
 
 This release adds a tourism management application to the existing Worker and D1 database. It does not replace the marketplace, supplier accounts, supplier approvals, products, orders, or marketplace administration.
 
+## Automated production cutover
+
+A guarded GitHub Actions workflow is now available at [CODEYSA Tourism Production Cutover](../.github/workflows/tourism-production-cutover.yml).
+
+Before starting it, add these three repository Actions secrets under **Settings → Secrets and variables → Actions**:
+
+- `CLOUDFLARE_API_TOKEN` — token with the required Workers deployment and D1 read/write permissions for this account.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID containing the configured Worker and D1 database.
+- `BACKUP_ENCRYPTION_PASSPHRASE` — a long, unique passphrase; keep it safe because the backup artifact is encrypted with it.
+
+Never paste these secret values into chat or commit them to the repository.
+
+Then open **Actions → CODEYSA Tourism Production Cutover → Run workflow**, choose the production branch, and enter exactly `DEPLOY-CODEYSA-TOURISM`. The workflow checks the configured account/database, exports and encrypts a D1 backup, checks for a complete or partial tourism schema, applies the migration only if the tourism schema is absent, deploys the Worker, and smoke-tests the public tourism APIs and marketplace page. Download the encrypted backup artifact and store it securely before its one-day retention expires.
+
+If the workflow stops because it detects a partial schema, do not force a rerun. Inspect the D1 tables and reconcile the existing database before proceeding.
+
 ## 1. Pre-flight and backup
 
 Run from the repository root with the correct Cloudflare account selected:
