@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS tourism_packages (
  total_seats INTEGER NOT NULL DEFAULT 12, status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('draft','active','inactive')),
  created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+ALTER TABLE tourism_packages ADD COLUMN seats_available INTEGER NOT NULL DEFAULT 12;
+UPDATE tourism_packages SET seats_available=total_seats;
 CREATE INDEX IF NOT EXISTS idx_tourism_packages_destination ON tourism_packages(destination_id,status);
 CREATE TABLE IF NOT EXISTS tourism_guides (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, specialty TEXT NOT NULL, languages TEXT NOT NULL DEFAULT '[]',
