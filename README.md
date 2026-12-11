@@ -1,6 +1,6 @@
 # CODEYSA-STP
 
-CODEYSA-STP is a multi-page website and marketplace for travel, visa and relocation enquiries, tourism and logistics services, business and investment exploration, and local supplier connections in São Tomé and Príncipe.
+CODEYSA-STP is a multi-services company website for travel and immigration support, tourism and hospitality, business development, investment facilitation, shipping and logistics enquiries, and relocation/local assistance in São Tomé and Príncipe. The public marketplace and buyer/supplier pages are retired; marketplace backend code and D1 records are retained.
 
 ## Public pages
 - `index.html` — overview, announcements, currency converter and service finder
@@ -10,13 +10,11 @@ CODEYSA-STP is a multi-page website and marketplace for travel, visa and relocat
 - `destination.html` — destination details and enquiries
 - `tourism-partners.html` — tourism provider applications
 - `investment.html` — business and investment opportunity directory
-- `marketplace.html` — supplier products and buyer sourcing requests
 - `about.html` and `contact.html` — organisation information and enquiries
 
 ## Application files
 - `styles.css` — shared styling
 - `app.js` — public interactions and form handling
-- `account.html` / `account.js` — buyer and supplier account interface
 - `admin.html` / `admin.js` — administration interface
 - `worker.js` — Cloudflare Worker API, authentication, booking and admin CRUD endpoints
 - `tourism-app.js` / `tourism-app.css` — tourism management application
@@ -42,4 +40,4 @@ Follow [the tourism production cutover checklist](docs/TOURISM-PRODUCTION-CHECKL
 
 ## Production deployment automation
 
-A guarded, manually triggered GitHub Actions workflow is available at `.github/workflows/tourism-production-cutover.yml`. Add repository Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **CODEYSA Tourism Production Cutover** from the Actions tab and enter the exact confirmation `DEPLOY-CODEYSA-TOURISM`. The workflow checks the existing D1 schema, refuses a partial schema, applies the migration only when absent, deploys, and smoke-tests the tourism APIs and marketplace page. This workflow does not create a database backup; confirm that you are comfortable proceeding without one. Supplier authentication, supplier CRUD, orders and payment flows still require the manual regression tests in the cutover checklist.
+A guarded, manually triggered GitHub Actions workflow is available at `.github/workflows/tourism-production-cutover.yml`. Add repository Actions secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **CODEYSA Tourism Production Cutover** from the Actions tab and enter the exact confirmation `DEPLOY-CODEYSA-TOURISM`. The workflow checks the existing D1 schema, refuses a partial schema, applies the migration only when absent, deploys, and smoke-tests the tourism APIs and retired marketplace route. This workflow does not create a database backup; confirm that you are comfortable proceeding without one. Supplier authentication, supplier CRUD, orders and payment flows still require the manual regression tests in the cutover checklist.
