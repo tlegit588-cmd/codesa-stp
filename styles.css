@@ -916,3 +916,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .slide-content h1{font-size:clamp(2.45rem,11vw,3.5rem)}
  .multi-cta{gap:18px}
 }
+
+/* Clean public-page headers: remove the announcement strip and hero eyebrow labels across the site. */
+.topbar{display:none!important}
+.slide-content>.eyebrow{display:none!important}
