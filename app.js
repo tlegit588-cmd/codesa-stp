@@ -13,12 +13,23 @@ document.querySelectorAll('form[data-whatsapp]').forEach(form => {
 (() => {
  const root=document.querySelector('.home-slider'); if(!root)return;
  const slides=[...root.querySelectorAll('.slide')],dots=[...root.querySelectorAll('.slider-dot')],bar=root.querySelector('.slider-progress span');
- if(!slides.length)return; let active=0,timer=null,started=0,raf=null;const duration=6500;
- function progress(){const pct=Math.min(100,(Date.now()-started)/duration*100);if(bar)bar.style.width=pct+'%';if(pct<100)raf=requestAnimationFrame(progress);}
- function show(index){active=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',i===active?'false':'true');});dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.setAttribute('aria-current',i===active?'true':'false');});if(raf)cancelAnimationFrame(raf);started=Date.now();progress();}
- function stop(){if(timer)clearInterval(timer);timer=null;}function start(){stop();timer=setInterval(()=>show(active+1),duration);}
- root.querySelector('.prev')?.addEventListener('click',()=>{show(active-1);start();});root.querySelector('.next')?.addEventListener('click',()=>{show(active+1);start();});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start();}));
- root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());show(0);start();
+ if(!slides.length)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=0,timer=null,started=0,raf=null,paused=reduced;
+ const duration=6500,toggle=root.querySelector('.slider-toggle');
+ function progress(){if(paused)return;const pct=Math.min(100,(Date.now()-started)/duration*100);if(bar)bar.style.width=pct+'%';if(pct<100)raf=requestAnimationFrame(progress);}
+ function show(index){active=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',i===active?'false':'true');});dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.setAttribute('aria-current',i===active?'true':'false');});if(raf)cancelAnimationFrame(raf);if(bar)bar.style.width='0%';started=Date.now();if(!paused)progress();}
+ function stop(){if(timer)clearInterval(timer);timer=null;if(raf)cancelAnimationFrame(raf);}
+ function start(){stop();if(paused||document.hidden)return;started=Date.now();progress();timer=setInterval(()=>show(active+1),duration);}
+ function updateToggle(){if(toggle){toggle.textContent=paused?'Play slides':'Pause slides';toggle.setAttribute('aria-pressed',paused?'true':'false');}}
+ toggle?.addEventListener('click',()=>{paused=!paused;updateToggle();if(paused)stop();else start();});
+ root.querySelector('.prev')?.addEventListener('click',()=>{show(active-1);start();});
+ root.querySelector('.next')?.addEventListener('click',()=>{show(active+1);start();});
+ dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start();}));
+ root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
+ root.addEventListener('focusin',stop);root.addEventListener('focusout',()=>{if(!paused)start();});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ updateToggle();show(0);start();
 })();
 if(!document.querySelector('.floating-whatsapp')){
  const link=document.createElement('a');link.className='floating-whatsapp';link.href='https://wa.me/2399860074?text='+encodeURIComponent('Hello CODEYSA-STP, I would like to make an enquiry.');link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','Chat with CODEYSA-STP on WhatsApp');

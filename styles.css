@@ -698,3 +698,31 @@ header{background:rgba(23,56,45,.98);border-bottom:1px solid #ffffff1c}
 .info-band{background:#f8f1e8;border-color:#e6d3bc}
 .check-list li:before{background:#f1e5d5;color:#855b31}
 @media(max-width:900px){.nav-links{background:#17382d}.nav-links a{color:#fff}}
+
+
+/* Final responsive header and accessibility refinements */
+.nav{flex-wrap:nowrap}
+.nav-cta{display:inline-flex!important;flex:0 0 auto;white-space:nowrap}
+.brand-copy{min-width:0}
+@media(max-width:900px){
+  .nav{min-height:72px;gap:12px}
+  .nav-cta{display:inline-flex!important;padding:10px 14px;font-size:.82rem}
+  .brand-logo{width:46px;height:46px;flex-basis:46px}
+  .brand-copy{font-size:.88rem}
+  .brand-copy small{font-size:.55rem;letter-spacing:.08em}
+}
+@media(max-width:420px){
+  .nav{gap:8px}
+  .brand{gap:7px}
+  .brand-logo{width:39px;height:39px;flex-basis:39px}
+  .brand-copy{font-size:.78rem;letter-spacing:0}
+  .brand-copy small{font-size:.48rem}
+  .nav-cta{padding:9px 11px;font-size:.72rem}
+}
+.slider-toggle{position:absolute;z-index:5;bottom:27px;right:82px;border:1px solid #ffffff80;border-radius:99px;background:#071b43b8;color:#fff;padding:8px 13px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.slider-toggle:hover,.slider-toggle:focus-visible{background:var(--gold);color:var(--navy)}
+@media(max-width:700px){.slider-toggle{right:50%;transform:translateX(50%);bottom:78px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
