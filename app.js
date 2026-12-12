@@ -15,7 +15,7 @@ document.querySelectorAll('form[data-whatsapp]').forEach(form => {
  const slides=[...root.querySelectorAll('.slide')],dots=[...root.querySelectorAll('.slider-dot')],bar=root.querySelector('.slider-progress span');
  if(!slides.length)return;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let active=0,timer=null,started=0,raf=null,paused=reduced;
+ let active=0,timer=null,started=0,raf=null,paused=false;
  const duration=6500,toggle=root.querySelector('.slider-toggle');
  function progress(){if(paused)return;const pct=Math.min(100,(Date.now()-started)/duration*100);if(bar)bar.style.width=pct+'%';if(pct<100)raf=requestAnimationFrame(progress);}
  function show(index){active=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('is-active',i===active);s.setAttribute('aria-hidden',i===active?'false':'true');});dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.setAttribute('aria-current',i===active?'true':'false');});if(raf)cancelAnimationFrame(raf);if(bar)bar.style.width='0%';started=Date.now();if(!paused)progress();}
