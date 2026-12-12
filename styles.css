@@ -726,3 +726,60 @@ header{background:rgba(23,56,45,.98);border-bottom:1px solid #ffffff1c}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Travel & Immigration page */
+.travel-hero{position:relative;isolation:isolate;min-height:610px;display:flex;align-items:center;background:#17382d url('assets/field/airport-arrival.webp') center 42%/cover no-repeat;color:#fff;overflow:hidden}
+.travel-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,35,27,.94) 0%,rgba(17,48,37,.83) 48%,rgba(17,48,37,.25) 100%)}
+.travel-hero-content{padding-top:72px;padding-bottom:76px;max-width:1180px}
+.travel-hero .breadcrumb{color:#e5e7e1;margin-bottom:42px}.travel-hero .breadcrumb a{color:#fff}
+.travel-kicker,.travel-final-cta>div>span{display:inline-block;color:#d7b17f;font-size:.75rem;font-weight:800;letter-spacing:.19em;margin-bottom:18px}
+.travel-hero h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1.02;letter-spacing:-.045em;max-width:760px;margin:0 0 22px;color:#fff}
+.travel-hero h1 em{font-style:normal;color:#d9b17c}
+.travel-hero-content>p{font-size:1.12rem;line-height:1.75;max-width:620px;color:#f0f2ed}
+.travel-hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:30px}
+.travel-text-link{color:#fff;font-weight:750;text-decoration:none;border-bottom:1px solid #d7b17f;padding-bottom:5px}
+.travel-text-link.dark{color:#17382d}
+.travel-trust-line{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:54px;color:#e5e7e1;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.travel-trust-line i{width:5px;height:5px;border-radius:50%;background:#c4945c}
+.travel-intro-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.travel-intro-grid h2,.travel-arrival-copy h2,.travel-faq-grid h2{font-size:clamp(2rem,3.5vw,3.1rem);line-height:1.12;letter-spacing:-.035em;color:#17382d;margin:18px 0}
+.travel-lead{font-size:1.15rem;line-height:1.7;color:#283b31;font-weight:600}
+.travel-intro-grid p{line-height:1.8}
+.travel-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.travel-service-card{position:relative;background:#fff;border:1px solid #e6e4dc;border-radius:16px;padding:28px 23px;min-height:290px;box-shadow:0 12px 32px rgba(27,48,37,.045)}
+.travel-number{position:absolute;right:20px;top:18px;color:#b8b6aa;font-size:.78rem;font-weight:800;letter-spacing:.1em}
+.travel-service-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#f4eee4;color:#986b3f;font-size:1.35rem;margin-bottom:26px}
+.travel-service-card h3{color:#17382d;font-size:1.15rem;margin:0 0 12px}
+.travel-service-card p{font-size:.92rem;line-height:1.7;color:#657068;min-height:90px}
+.travel-service-card a{display:inline-block;color:#996b3e;text-decoration:none;font-weight:800;font-size:.85rem;margin-top:8px}
+.travel-arrival-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.travel-arrival-image{position:relative;min-height:560px;border-radius:18px;overflow:hidden;background:#dce2d9}
+.travel-arrival-image img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.travel-image-caption{position:absolute;bottom:0;left:0;right:0;padding:70px 28px 26px;color:#fff;background:linear-gradient(transparent,rgba(12,35,27,.88))}
+.travel-image-caption span{display:block;color:#e3bd8b;font-size:.7rem;font-weight:800;letter-spacing:.15em;margin-bottom:8px}
+.travel-image-caption strong{font-size:1.35rem}
+.travel-arrival-copy>p{line-height:1.75;color:#626e65}
+.travel-check-list{list-style:none;padding:0;margin:28px 0}
+.travel-check-list li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid #e7e7df}
+.travel-check-list li>span{font-size:.8rem;font-weight:800;color:#b17d48;padding-top:2px}
+.travel-check-list strong,.travel-check-list small{display:block}
+.travel-check-list strong{color:#24392e;font-size:.95rem}
+.travel-check-list small{color:#748077;line-height:1.5;margin-top:4px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:8px;background:#17382d;color:#fff;text-decoration:none;font-weight:800}
+.travel-process-section{padding:88px 0;background:#17382d;color:#fff}
+.travel-process-section .section-head h2,.travel-process-section .section-head p{color:#fff}
+.travel-process-section .section-head p{opacity:.78}
+.travel-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:42px}
+.travel-steps>div{border-top:1px solid #6c806f;padding:24px 12px 0 0}
+.travel-steps b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#b88046;color:#fff;margin-bottom:22px}
+.travel-steps h3{color:#fff;margin:0 0 10px}.travel-steps p{color:#d7e0d8;line-height:1.7;font-size:.94rem}
+.travel-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}
+.travel-faq-grid>div:first-child>p{line-height:1.8;color:#68746b}
+.travel-notice{padding:30px 34px;background:#f5f2eb;border-radius:16px;border:1px solid #e8e1d5}
+.travel-notice h3{margin:0 0 16px;color:#17382d}
+.travel-notice ul{padding-left:19px;margin:0}.travel-notice li{padding:7px 0;color:#5c685f;line-height:1.65}
+.travel-final-cta{padding:46px 52px;border-radius:18px;background:#203d31;display:flex;align-items:center;justify-content:space-between;gap:32px;color:#fff}
+.travel-final-cta h2{font-size:clamp(2rem,4vw,3rem);color:#fff;margin:0 0 10px}
+.travel-final-cta p{color:#dce4dc;margin:0}
+@media(max-width:1000px){.travel-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-arrival-grid{gap:36px}.travel-arrival-image{min-height:480px}}
+@media(max-width:700px){.travel-hero{min-height:590px;background-position:58% center}.travel-hero-shade{background:linear-gradient(90deg,rgba(12,35,27,.94),rgba(17,48,37,.68))}.travel-hero-content{padding-top:42px;padding-bottom:55px}.travel-hero .breadcrumb{margin-bottom:32px}.travel-trust-line{margin-top:38px;gap:10px}.travel-intro-grid,.travel-arrival-grid,.travel-faq-grid{grid-template-columns:1fr;gap:25px}.travel-service-grid{grid-template-columns:1fr}.travel-service-card{min-height:0}.travel-service-card p{min-height:0}.travel-arrival-image{min-height:390px;order:2}.travel-steps{grid-template-columns:1fr;gap:12px}.travel-process-section{padding:65px 0}.travel-final-cta{padding:32px 25px;align-items:flex-start;flex-direction:column}.travel-notice{padding:25px 22px}}
