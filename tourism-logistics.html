@@ -2,324 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#252321">
-<meta name="description" content="Discover São Tomé and Príncipe with CODEYSA-STP. Explore island experiences, travel tips, car hire, excursions and personalized trip planning.">
-<title>Tourism Transport & Logistics | CODEYSA-STP</title>
+<meta name="theme-color" content="#17382d">
+<meta name="description" content="Explore tourism transport, vehicle hire enquiries and logistics coordination in São Tomé and Príncipe with CODEYSA-STP.">
+<title>Tourism & Logistics | CODEYSA-STP</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-.service-hero{background:linear-gradient(120deg,rgba(5,54,25,.94),rgba(7,27,67,.88)),url('assets/gallery/1000073963.jpg') center/cover;color:#fff;padding:72px 0}
-.service-hero p{max-width:720px;color:#e4ecf4;font-size:1.08rem}
-.service-hero .gallery-carousel{margin:34px auto 0;max-width:1160px;border:1px solid #ffffff2b}
-.service-hero .carousel-stage{aspect-ratio:16/7;min-height:300px}
-.service-hero .carousel-slide img{object-fit:contain}
-.service-hero .gallery-thumbs{max-width:1160px;margin-top:12px}
-@media(max-width:700px){.service-hero .carousel-stage{aspect-ratio:4/3;min-height:220px}}
-.service-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.service-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-.service-card img{width:100%;height:240px;object-fit:cover;display:block}
-.service-card-body{padding:24px}
-.service-card-body p{color:var(--muted)}
-.service-card-body ul{padding-left:20px;color:var(--muted)}
-.gallery-controls{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}
-.gallery-filter{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 17px;border-radius:999px;font-weight:800;cursor:pointer}
-.gallery-filter[aria-pressed="true"]{background:#075522;color:#fff;border-color:#075522}
-.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.photo-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.photo-item[hidden]{display:none}
-.photo-open{display:block;width:100%;padding:0;border:0;background:#eee;aspect-ratio:4/3;cursor:zoom-in;overflow:hidden}
-.photo-open img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}
-.photo-open:hover img{transform:scale(1.035)}
-.photo-caption{padding:13px 15px}
-.photo-caption strong{display:block}
-.photo-caption span{font-size:.86rem;color:var(--muted)}
-.viewer{display:none;position:fixed;inset:0;z-index:999;background:#080d0bed;align-items:center;justify-content:center;padding:22px}
-.viewer.open{display:flex}
-.viewer img{max-width:94vw;max-height:82vh;object-fit:contain}
-.viewer button{position:absolute;border:1px solid #ffffff66;background:#111b;color:white;width:44px;height:44px;border-radius:50%;font-size:25px;cursor:pointer}
-.viewer-close{top:16px;right:16px}.viewer-prev{left:16px}.viewer-next{right:16px}
-.viewer-caption{position:absolute;bottom:12px;color:white;text-align:center;left:60px;right:60px}
-.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.process-step{padding:22px;border:1px solid var(--line);background:#fff;border-radius:18px}
-.process-step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff1b8;color:#675000;margin-bottom:14px}
-@media(max-width:850px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.photo-grid,.process-grid{grid-template-columns:1fr}.service-hero{padding:54px 0}.photo-open{aspect-ratio:16/11}}
-
-/* Responsive image carousel */
-.gallery-carousel{position:relative;max-width:1120px;margin:26px auto 0;background:#101a16;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
-.carousel-stage{position:relative;min-height:260px;aspect-ratio:16/8;background:#111}
-.carousel-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease}
-.carousel-slide.is-active{opacity:1;visibility:visible}
-.carousel-slide img{width:100%;height:100%;object-fit:contain;display:block;background:#101714}
-.carousel-overlay{position:absolute;inset:auto 0 0;padding:54px 24px 22px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;pointer-events:none}
-.carousel-overlay strong{display:block;font-size:clamp(1.05rem,2.4vw,1.55rem)}
-.carousel-overlay span{display:block;color:#e5e7eb;font-size:.92rem;margin-top:4px}
-.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;border:1px solid #ffffff88;background:#101a16cc;color:#fff;width:46px;height:46px;border-radius:50%;font-size:28px;cursor:pointer;display:grid;place-items:center}
-.carousel-arrow.prev{left:14px}.carousel-arrow.next{right:14px}
-.carousel-arrow:focus-visible,.carousel-dot:focus-visible,.gallery-filter:focus-visible{outline:3px solid #e8bd52;outline-offset:3px}
-.carousel-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff}
-.carousel-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.carousel-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b7c0ba;cursor:pointer}
-.carousel-dot[aria-current="true"]{background:#075522;transform:scale(1.3)}
-.carousel-counter{font-size:.85rem;color:var(--muted);white-space:nowrap}
-.carousel-play{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--ink)}
-.gallery-thumbs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px auto 0;max-width:1120px}
-.gallery-thumb{border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:#eee;aspect-ratio:4/3;cursor:pointer}
-.gallery-thumb[aria-current="true"]{border-color:#08712e}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
-@media(max-width:700px){.carousel-stage{aspect-ratio:4/3;min-height:230px}.carousel-overlay{padding:42px 16px 16px}.carousel-arrow{width:40px;height:40px}.gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.carousel-footer{padding:11px}}
-@media(prefers-reduced-motion:reduce){.carousel-slide{transition:none}}
-
-/* Vehicle availability enquiry form */
-.availability-section{padding:clamp(34px,5vw,58px) 0;background:#f3f8f2;border-bottom:1px solid #dce8dc}
-.availability-panel{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:28px;align-items:start;padding:clamp(20px,3vw,34px);border:1px solid #dce8dc;border-radius:22px;background:#fff;box-shadow:0 14px 36px rgba(5,65,32,.08)}
-.availability-copy h2{margin:10px 0;color:#123d25;font-size:clamp(1.55rem,3vw,2.2rem)}
-.availability-copy p{color:var(--muted);line-height:1.7}
-.availability-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.availability-form label{display:grid;gap:7px;color:var(--ink);font-size:.88rem;font-weight:800}
-.availability-form input,.availability-form select,.availability-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.availability-form textarea{min-height:94px;resize:vertical}
-.availability-form .field-wide{grid-column:1/-1}
-.availability-form button{grid-column:1/-1;justify-self:start}
-.availability-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.8rem}
-@media(max-width:760px){.availability-panel{grid-template-columns:1fr;gap:18px}.availability-form{grid-template-columns:1fr}.availability-form .field-wide{grid-column:auto}.availability-form button{width:100%}}
-
-
-
-/* Tourism discovery hub inspired by editorial destination guides */
-.tourism-hub{padding:clamp(42px,6vw,76px) 0;background:#fff}
-.tourism-hub .section-head{max-width:780px}
-.tourism-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:28px}
-.tourism-category{display:flex;flex-direction:column;min-height:190px;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#f7faf6,#fff);box-shadow:0 8px 24px rgba(7,27,67,.05)}
-.tourism-category .category-icon{font-size:1.8rem}
-.tourism-category h3{margin:10px 0 6px;color:#12452a}
-.tourism-category p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
-.tourism-category a{margin-top:auto;padding-top:14px;color:#08752b;font-weight:850}
-.tourism-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.tourism-guide{padding:22px;border:1px solid var(--line);border-radius:17px;background:#fff}
-.tourism-guide small{color:#9b7600;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.tourism-guide h3{margin:9px 0;color:#183d28;font-size:1.12rem}
-.tourism-guide p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
-.tourism-planner{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:28px;align-items:start;padding:clamp(20px,3vw,34px);border:1px solid #dce8dc;border-radius:22px;background:#f6faf5}
-.tourism-planner-copy h2{color:#123d25;font-size:clamp(1.6rem,3vw,2.2rem)}
-.tourism-planner-copy p{color:var(--muted);line-height:1.7}
-.tourism-plan-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.tourism-plan-form label{display:grid;gap:6px;font-size:.86rem;font-weight:800}
-.tourism-plan-form input,.tourism-plan-form select,.tourism-plan-form textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.tourism-plan-form textarea{min-height:100px;resize:vertical}
-.tourism-plan-form .wide{grid-column:1/-1}
-.tourism-plan-form button{grid-column:1/-1;justify-self:start}
-.tourism-disclaimer{grid-column:1/-1;margin:0;color:var(--muted);font-size:.8rem}
-@media(max-width:900px){.tourism-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tourism-guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.tourism-planner{grid-template-columns:1fr}.tourism-plan-form{grid-template-columns:1fr}.tourism-plan-form .wide{grid-column:auto}.tourism-plan-form button{width:100%}}
-@media(max-width:520px){.tourism-category-grid,.tourism-guides{grid-template-columns:1fr}.tourism-category{min-height:0}}
-
-
-/* Featured destination and experience cards */
-.destination-section{padding:clamp(42px,6vw,76px) 0;background:#f6faf5}
-.destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
-.destination-card{display:flex;flex-direction:column;padding:22px;border:1px solid #dce8dc;border-radius:18px;background:#fff;box-shadow:0 8px 25px rgba(7,27,67,.05)}
-.destination-card .destination-region{color:#9b7600;font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.destination-card h3{margin:8px 0;color:#12452a}
-.destination-card p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.65}
-.destination-card a{margin-top:auto;padding-top:16px;color:#08752b;font-weight:850}
-.destination-note{margin-top:18px;color:var(--muted);font-size:.82rem}
-@media(max-width:850px){.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.destination-grid{grid-template-columns:1fr}}
-
-
-.itinerary-section{padding:clamp(42px,6vw,76px) 0;background:#fff}
-.itinerary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
-.itinerary-card{padding:23px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 25px rgba(7,27,67,.05)}
-.itinerary-card .duration{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff5cf;color:#715600;font-size:.75rem;font-weight:900}
-.itinerary-card h3{margin:12px 0 8px;color:#12452a}
-.itinerary-card p,.itinerary-card li{color:var(--muted);font-size:.9rem}
-.itinerary-card ul{padding-left:19px}
-.itinerary-card a{display:inline-flex;margin-top:8px;color:#08752b;font-weight:850}
-@media(max-width:850px){.itinerary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.itinerary-grid{grid-template-columns:1fr}}
-
-
-.partner-directory{padding:clamp(42px,6vw,76px) 0;background:#f6faf5}
-.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:26px}
-.partner-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:9px}
-.partner-card h3{margin:0;color:#12452a}
-.partner-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
-.partner-card .partner-type{font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#9b7600}
-.partner-card a{margin-top:auto;padding-top:8px;color:#08752b;font-weight:850}
-.partner-directory-note{margin-top:20px;padding:15px 17px;background:#fff8dc;border-left:4px solid var(--gold);border-radius:9px;color:#5c4b12;font-size:.86rem}
-.partner-cta{margin-top:28px;padding:clamp(22px,3vw,34px);border-radius:20px;background:#083f22;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.partner-cta p{margin:4px 0 0;color:#e1eee4}
-@media(max-width:850px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.partner-grid{grid-template-columns:1fr}.partner-cta{align-items:flex-start;flex-direction:column}.partner-cta .btn{width:100%}}
-
+.tl-hero{position:relative;isolation:isolate;min-height:620px;display:flex;align-items:center;color:#fff;background:#17382d url('assets/gallery/1000073963.jpg') center/cover no-repeat}.tl-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,35,27,.94),rgba(10,35,27,.72) 54%,rgba(10,35,27,.24))}.tl-hero-content{max-width:760px;padding:80px 0}.tl-kicker{display:inline-flex;align-items:center;gap:9px;color:#e4c39c;font-size:.78rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.tl-kicker:before{content:"";width:30px;height:1px;background:#b88046}.tl-hero h1{max-width:720px;margin:20px 0;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.045em}.tl-hero p{max-width:640px;color:#e6eee8;font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.8}.tl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.tl-trust{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:42px;color:#f0e8dc;font-size:.9rem;font-weight:700}.tl-trust span:before{content:"•";color:#c28a51;margin-right:9px}.tl-section{padding:clamp(54px,7vw,92px) 0}.tl-section.soft{background:#f6f3ed}.tl-intro{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.tl-intro h2,.tl-heading h2{color:#17382d;font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.035em;margin:14px 0}.tl-intro p,.tl-heading p{color:#59665e;line-height:1.8}.tl-intro-photo{min-height:380px;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px #152b1c20}.tl-intro-photo img{width:100%;height:100%;min-height:380px;object-fit:cover;display:block}.tl-heading{max-width:760px;margin-bottom:32px}.tl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tl-card{overflow:hidden;background:#fff;border:1px solid #e5e0d6;border-radius:20px;box-shadow:0 9px 28px #152b1c0c}.tl-card img{display:block;width:100%;height:220px;object-fit:cover}.tl-card-body{padding:23px}.tl-card small{color:#9a6a3e;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.tl-card h3{color:#17382d;font-size:1.28rem;margin:10px 0}.tl-card p,.tl-card li{color:#657168;line-height:1.7;font-size:.93rem}.tl-card ul{padding-left:19px}.tl-card a{display:inline-flex;margin-top:8px;color:#80552e;font-weight:850}.tl-feature-band{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}.tl-feature{padding:19px;border:1px solid #e5ded1;border-radius:15px;background:#fff}.tl-feature strong{display:block;color:#17382d;margin-bottom:6px}.tl-feature span{color:#68736b;font-size:.86rem;line-height:1.6}.tl-form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;padding:clamp(22px,4vw,42px);border-radius:24px;background:#17382d;color:#fff;box-shadow:0 18px 48px #102d211f}.tl-form-copy h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.1;margin:13px 0}.tl-form-copy p{color:#dce7df;line-height:1.75}.tl-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tl-form label{display:grid;gap:7px;color:#f5eee4;font-size:.85rem;font-weight:800}.tl-form input,.tl-form select,.tl-form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #d8dfd8;border-radius:11px;background:#fff;color:#25352b;font:inherit}.tl-form textarea{min-height:105px;resize:vertical}.tl-form .wide{grid-column:1/-1}.tl-form button{grid-column:1/-1;justify-self:start}.tl-form-note{grid-column:1/-1;color:#d5e0d8;font-size:.78rem;margin:0}.tl-gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:180px 180px;gap:12px}.tl-gallery figure{margin:0;overflow:hidden;border-radius:16px;background:#e7e3da}.tl-gallery figure:first-child{grid-row:span 2}.tl-gallery img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}.tl-gallery figure:hover img{transform:scale(1.035)}.tl-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,4vw,42px);border-radius:22px;background:#17382d;color:#fff}.tl-cta h2{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.4rem)}.tl-cta p{margin:0;color:#dce7df}.tl-cta .btn{flex-shrink:0}
+@media(max-width:900px){.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-feature-band{grid-template-columns:repeat(2,1fr)}.tl-intro,.tl-form-wrap{grid-template-columns:1fr}.tl-intro-photo,.tl-intro-photo img{min-height:300px}}
+@media(max-width:620px){.tl-hero{min-height:640px;background-position:58% center}.tl-hero:before{background:linear-gradient(90deg,rgba(10,35,27,.94),rgba(10,35,27,.76))}.tl-hero-content{padding:62px 0}.tl-hero h1{font-size:clamp(2.65rem,12vw,3.65rem)}.tl-grid,.tl-feature-band,.tl-form{grid-template-columns:1fr}.tl-form .wide,.tl-form button{grid-column:auto}.tl-form button{width:100%}.tl-gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}.tl-gallery figure:first-child{grid-column:span 2;grid-row:auto}.tl-cta{align-items:flex-start;flex-direction:column}.tl-cta .btn{width:100%}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="container"><span>Tourism Transport • Vehicle Hire • Logistics</span><span>São Tomé &amp; Príncipe</span></div></div>
+<div class="topbar"><div class="container"><span>Tourism • Vehicle Hire • Logistics</span><span>São Tomé &amp; Príncipe</span></div></div>
 <header><div class="container nav">
 <a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>MULTI-SERVICES COMPANY</small></span></a>
-
-
-<a class="nav-cta" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Request a service ↗</a>
+<a class="nav-cta" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Talk to our team ↗</a>
 </div></header>
 <main>
-<section class="service-hero"><div class="container">
-
-<div class="eyebrow">Move around. Move goods. Move forward.</div>
-<h1>Tourism transport &amp; logistics support.</h1>
-<p>Explore vehicle hire enquiries for visitors and practical logistics coordination enquiries for businesses operating in or connected with São Tomé &amp; Príncipe.</p>
-<div class="service-actions"><a class="btn btn-gold" href="#check-availability">Check availability</a><a class="btn btn-outline" href="#logistics-enquiries">Discuss logistics support</a></div>
-<div class="gallery-carousel" aria-roledescription="carousel" aria-label="CODEYSA-STP vehicles and logistics photographs">
-<div class="carousel-stage" id="gallery-stage">
-<article class="carousel-slide is-active" data-category="vehicles" aria-hidden="false"><img src="assets/gallery/1000074185.jpg" alt="Grey compact SUV, front three-quarter view" fetchpriority="high"><div class="carousel-overlay"><strong>Tourism transport</strong><span>Passenger vehicle · Grey compact SUV</span></div></article>
-<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074186.jpg" alt="Silver passenger minivan, rear three-quarter view" loading="lazy"><div class="carousel-overlay"><strong>Passenger mobility</strong><span>Silver passenger minivan</span></div></article>
-<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074031.jpg" alt="Silver passenger vehicle, front-side view" loading="lazy"><div class="carousel-overlay"><strong>Vehicle hire enquiries</strong><span>Silver passenger vehicle</span></div></article>
-<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074030.jpg" alt="Black passenger vehicle, front-side view" loading="lazy"><div class="carousel-overlay"><strong>Vehicle hire enquiries</strong><span>Black passenger vehicle</span></div></article>
-<article class="carousel-slide" data-category="vehicles" aria-hidden="true"><img src="assets/gallery/1000074041.jpg" alt="Blue passenger vehicle, front view" loading="lazy"><div class="carousel-overlay"><strong>Passenger mobility</strong><span>Blue passenger vehicle</span></div></article>
-<article class="carousel-slide" data-category="logistics" aria-hidden="true"><img src="assets/gallery/1000073963.jpg" alt="Container handling equipment lifting a shipping container at a port" loading="lazy"><div class="carousel-overlay"><strong>Port and cargo operations</strong><span>Container handling equipment</span></div></article>
-<article class="carousel-slide" data-category="logistics" aria-hidden="true"><img src="assets/gallery/1000073962.jpg" alt="Heavy port logistics equipment beside shipping containers" loading="lazy"><div class="carousel-overlay"><strong>Logistics coordination</strong><span>Port handling equipment</span></div></article>
-</div>
-<button class="carousel-arrow prev" type="button" aria-label="Previous photograph">‹</button><button class="carousel-arrow next" type="button" aria-label="Next photograph">›</button>
-<div class="carousel-footer"><button class="carousel-play" type="button" aria-pressed="false">Pause slideshow</button><div class="carousel-dots" aria-label="Choose photograph"></div><span class="carousel-counter" aria-live="polite">1 / 7</span></div>
-</div>
-<div class="gallery-thumbs" aria-label="Photograph previews">
-<button class="gallery-thumb" type="button" aria-label="Show tourism transport photograph 1" aria-current="true"><img src="assets/gallery/1000074185.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show passenger mobility photograph 2" aria-current="false"><img src="assets/gallery/1000074186.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 3" aria-current="false"><img src="assets/gallery/1000074031.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 4" aria-current="false"><img src="assets/gallery/1000074030.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show passenger vehicle photograph 5" aria-current="false"><img src="assets/gallery/1000074041.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show port operations photograph 6" aria-current="false"><img src="assets/gallery/1000073963.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Show logistics equipment photograph 7" aria-current="false"><img src="assets/gallery/1000073962.jpg" alt="" loading="lazy"></button>
-</div>
-
-</div></section>
-<section class="availability-section" id="check-availability"><div class="container">
-<div class="availability-panel">
-<div class="availability-copy"><span class="pill">Vehicle hire enquiry</span><h2>Check vehicle availability.</h2><p>Share your travel dates and transport needs. Send your request directly to CODEYSA-STP on WhatsApp so the team can review your requirements and confirm availability.</p><p><strong>Note:</strong> Submitting this form is an enquiry only. Your vehicle is not booked until availability and arrangements are confirmed.</p></div>
-<form class="availability-form" data-whatsapp="2399860074">
-<label>Full name<input type="text" name="Full name" autocomplete="name" placeholder="Your full name" required minlength="2"></label>
-<label>WhatsApp / phone number<input type="tel" name="Phone" autocomplete="tel" placeholder="Include country code" required></label>
-<label>Pickup date<input type="date" name="Pickup date" required></label>
-<label>Return date<input type="date" name="Return date"></label>
-<label>Pickup location<input type="text" name="Pickup location" placeholder="Airport, hotel or town" required></label>
-<label>Destination / drop-off<input type="text" name="Destination / drop-off" placeholder="Where are you going?"></label>
-<label>Number of passengers<select name="Passengers" required><option value="">Select passengers</option><option>1</option><option>2</option><option>3–4</option><option>5–7</option><option>8 or more</option></select></label>
-<label>Preferred vehicle<select name="Preferred vehicle"><option value="">No preference</option><option>Compact car</option><option>Saloon / sedan</option><option>SUV</option><option>Minivan</option><option>Other / advise me</option></select></label>
-<label class="field-wide">Additional requirements<textarea name="Additional requirements" placeholder="Tell us about luggage, itinerary, transfer needs or other details"></textarea></label>
-<p class="availability-note">Your details will be included in a WhatsApp message to CODEYSA-STP. This is a request, not a confirmed reservation.</p>
-<button class="btn btn-gold" type="submit">Send availability request on WhatsApp ↗</button>
-</form>
+<section class="tl-hero"><div class="container"><div class="tl-hero-content">
+<span class="tl-kicker">Explore more. Move with confidence.</span>
+<h1>Discover the islands. We’ll help you get there.</h1>
+<p>From visitor transport and vehicle hire enquiries to cargo and logistics coordination, CODEYSA-STP helps connect your plans with practical local support in São Tomé &amp; Príncipe.</p>
+<div class="tl-actions"><a class="btn btn-gold" href="#vehicle-enquiry">Plan your transport ↗</a><a class="btn btn-outline" href="#logistics">Explore logistics support</a></div>
+<div class="tl-trust"><span>Local coordination</span><span>Practical guidance</span><span>One point of contact</span></div>
 </div></div></section>
-<section class="tourism-hub" id="tourism-discovery-hub"><div class="container">
-<div class="section-head"><span class="pill">Discover the islands</span><h2>Plan more than a transfer. Experience São Tomé &amp; Príncipe.</h2><p>Explore island highlights, local experiences and practical travel support. Start with an idea, then tell us what kind of journey you want to create.</p></div>
-<div class="tourism-category-grid">
-<article class="tourism-category"><span class="category-icon">🌿</span><h3>Nature &amp; landscapes</h3><p>Explore tropical scenery, forests, viewpoints and the islands’ natural character.</p><a href="#trip-planner">Plan a nature trip ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🏖️</span><h3>Beaches &amp; coast</h3><p>Build a coastal itinerary around beach time, relaxed stops and island discovery.</p><a href="#trip-planner">Plan a beach visit ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🧭</span><h3>Tours &amp; excursions</h3><p>Ask about guided outings, day trips and tailor-made experiences.</p><a href="#trip-planner">Request an excursion ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🚙</span><h3>Car hire &amp; transfers</h3><p>Coordinate vehicle needs, airport pickup and transport between destinations.</p><a href="#check-availability">Check vehicle availability ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🏡</span><h3>Accommodation</h3><p>Tell us your preferred island, dates and accommodation style for assistance.</p><a href="#trip-planner">Ask about stays ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🍫</span><h3>Culture &amp; local life</h3><p>Include food, heritage, plantations, communities and local discoveries in your plans.</p><a href="#trip-planner">Explore local experiences ↗</a></article>
-<article class="tourism-category"><span class="category-icon">✈️</span><h3>Travel planning</h3><p>Bring together dates, transport, accommodation and activities in one enquiry.</p><a href="#trip-planner">Build my trip ↗</a></article>
-<article class="tourism-category"><span class="category-icon">🧳</span><h3>Practical travel tips</h3><p>Prepare for arrival with questions about timing, local movement and what to bring.</p><a href="#travel-guides">Read travel tips ↗</a></article>
-</div>
+<section class="tl-section"><div class="container tl-intro">
+<div><span class="tl-kicker">Tourism &amp; mobility</span><h2>Make every part of your journey easier.</h2><p>Whether you are visiting for leisure, travelling for business or arranging movement around the islands, start with one clear enquiry. Share your dates, passenger needs and preferred destinations so the team can review suitable options.</p><p>Vehicle availability, service scope and prices are confirmed directly with the team before any booking is finalised.</p><a class="btn btn-gold" href="#vehicle-enquiry">Enquire about transport ↗</a></div>
+<div class="tl-intro-photo"><img src="assets/gallery/1000074186.jpg" alt="Passenger minivan for visitor transport enquiries" loading="lazy"></div>
 </div></section>
-<section class="destination-section" id="featured-destinations"><div class="container">
-<div class="section-head"><span class="pill">Featured destinations</span><h2>Explore the islands, one experience at a time.</h2><p>Discover a selection of places across São Tomé and Príncipe. Choose a destination to include it in your personal trip enquiry.</p></div>
-<div class="destination-grid">
-<article class="destination-card"><span class="destination-region">Northern São Tomé</span><h3>Lagoa Azul</h3><p>A coastal lagoon known for its clear turquoise water and opportunities to enjoy the shoreline and marine environment.</p><a href="destination.html?place=lagoa-azul">Explore destination ↗</a></article>
-<article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Pico Cão Grande</h3><p>An iconic volcanic rock formation rising dramatically above the southern landscape, a striking stop for nature and photography interests.</p><a href="destination.html?place=pico-cao-grande">Explore destination ↗</a></article>
-<article class="destination-card"><span class="destination-region">Southern São Tomé</span><h3>Ilhéu das Rolas</h3><p>A small island south of São Tomé, known for its beaches and the equator landmark. Travel arrangements should be checked before departure.</p><a href="destination.html?place=ilheu-das-rolas">Explore destination ↗</a></article>
-<article class="destination-card"><span class="destination-region">Central São Tomé</span><h3>Roça Água Izé</h3><p>A historic cocoa plantation site that offers a window into the islands’ agricultural and cultural heritage.</p><a href="destination.html?place=agua-ize">Explore destination ↗</a></article>
-<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Roça Sundy</h3><p>A historic plantation site on Príncipe, associated with the island’s cocoa-growing history and cultural heritage.</p><a href="destination.html?place=roca-sundy">Explore destination ↗</a></article>
-<article class="destination-card"><span class="destination-region">Príncipe Island</span><h3>Praia Banana</h3><p>A quiet beach framed by tropical vegetation, offering a coastal escape on Príncipe.</p><a href="destination.html?place=praia-banana">Explore destination ↗</a></article>
+<section class="tl-section soft"><div class="container">
+<div class="tl-heading"><span class="tl-kicker">How we can assist</span><h2>Practical services for visitors and businesses.</h2><p>Start with the support you need. We’ll review the details and discuss the next steps with you.</p></div>
+<div class="tl-grid">
+<article class="tl-card"><img src="assets/gallery/1000074185.jpg" alt="Passenger SUV for visitor transport" loading="lazy"><div class="tl-card-body"><small>For visitors</small><h3>Vehicle hire enquiries</h3><p>Ask about passenger vehicle options for sightseeing, appointments, business visits and getting around locally.</p><ul><li>Vehicle type and passenger needs</li><li>Travel dates and pickup location</li><li>Availability and arrangements</li></ul><a href="#vehicle-enquiry">Check availability ↗</a></div></article>
+<article class="tl-card" id="logistics"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment" loading="lazy"><div class="tl-card-body"><small>For operators</small><h3>Cargo &amp; logistics coordination</h3><p>Discuss cargo movement, port-related requirements and logistics planning for operations connected with the islands.</p><ul><li>Freight and cargo enquiries</li><li>Port and container handling needs</li><li>Operational coordination</li></ul><a href="contact.html?service=Logistics%20Support">Discuss logistics ↗</a></div></article>
+<article class="tl-card"><img src="assets/gallery/1000074031.jpg" alt="Passenger vehicle for local travel" loading="lazy"><div class="tl-card-body"><small>For business travel</small><h3>Transfers &amp; local movement</h3><p>Make an enquiry about local transport support for meetings, site visits, airport arrivals and scheduled activities.</p><ul><li>Business and appointment transfers</li><li>Pickup and destination details</li><li>Schedule coordination</li></ul><a href="#vehicle-enquiry">Send a transport enquiry ↗</a></div></article>
 </div>
-<p class="destination-note">Destination descriptions are introductory. Access, local conditions, guides, transport and any required boat transfers should be confirmed before travel.</p>
+<div class="tl-feature-band"><div class="tl-feature"><strong>Tell us your dates</strong><span>Share your preferred travel or service period.</span></div><div class="tl-feature"><strong>Explain your needs</strong><span>Passenger, vehicle, cargo or destination details.</span></div><div class="tl-feature"><strong>Review options</strong><span>The team can discuss suitable arrangements.</span></div><div class="tl-feature"><strong>Confirm directly</strong><span>Bookings proceed only after confirmation.</span></div></div>
 </div></section>
-<section class="itinerary-section" id="sample-itineraries"><div class="container">
-<div class="section-head"><span class="pill">Suggested experiences</span><h2>Choose a starting point for your journey.</h2><p>These are sample itinerary ideas, not fixed packages. Route, duration, transport, guide availability and prices are confirmed individually.</p></div>
-<div class="itinerary-grid">
-<article class="itinerary-card"><span class="duration">Half-day idea</span><h3>North Coast &amp; Lagoa Azul</h3><p>A relaxed coastal outing for visitors interested in scenery and the sea.</p><ul><li>North coast viewpoints</li><li>Lagoa Azul stop</li><li>Optional snorkeling subject to local conditions</li></ul><a href="destination.html?place=lagoa-azul">Explore destination ↗</a></article>
-<article class="itinerary-card"><span class="duration">Full-day idea</span><h3>Southern Nature &amp; Coast</h3><p>A scenic route through southern landscapes and selected coastal stops.</p><ul><li>Pico Cão Grande viewpoint area</li><li>South coast beaches</li><li>Optional Ilhéu das Rolas transfer enquiry</li></ul><a href="destination.html?place=pico-cao-grande">Explore destination ↗</a></article>
-<article class="itinerary-card"><span class="duration">Culture &amp; heritage</span><h3>Cocoa &amp; Plantation Heritage</h3><p>A cultural day focused on the islands’ plantation and agricultural history.</p><ul><li>Roça Água Izé</li><li>Local heritage stops</li><li>Optional food and community experiences</li></ul><a href="destination.html?place=agua-ize">Explore destination ↗</a></article>
-<article class="itinerary-card"><span class="duration">Príncipe escape</span><h3>Príncipe Island Discovery</h3><p>Plan a separate island stay around beaches, viewpoints and heritage.</p><ul><li>Praia Banana</li><li>Roça Sundy</li><li>Local transport and stay coordination</li></ul><a href="destination.html?place=praia-banana">Explore destination ↗</a></article>
-<article class="itinerary-card"><span class="duration">Tailor-made</span><h3>Nature &amp; Rainforest</h3><p>Ask about guided nature experiences and suitable trails for your fitness and schedule.</p><ul><li>Obô forest area</li><li>Waterfalls and viewpoints</li><li>Guide and access arrangements</li></ul><a href="#trip-planner">Request a nature trip ↗</a></article>
-<article class="itinerary-card"><span class="duration">Custom trip</span><h3>Your own island itinerary</h3><p>Combine destinations, vehicle hire, transfers and activities around your dates.</p><ul><li>Choose your interests</li><li>Set your travel dates</li><li>Receive a personal follow-up</li></ul><a href="#trip-planner">Build my itinerary ↗</a></article>
-</div></div></section><section class="section soft" id="travel-guides"><div class="container">
-<div class="section-head"><span class="pill">Travel inspiration &amp; advice</span><h2>Helpful guides before you go.</h2><p>Editorial topics to help visitors prepare. Ask CODEYSA-STP for assistance with details relevant to your own trip.</p></div>
-<div class="tourism-guides">
-<article class="tourism-guide"><small>Destination guide</small><h3>First time in São Tomé &amp; Príncipe?</h3><p>Think about how many days you have, which island you want to explore and how you will move between places.</p></article>
-<article class="tourism-guide"><small>Getting around</small><h3>Car hire or a local guide?</h3><p>Compare independent transport with a guided experience based on your route, comfort and activities.</p></article>
-<article class="tourism-guide"><small>Trip planning</small><h3>How to shape an island itinerary</h3><p>Group nearby experiences, allow time for travel and leave room for changes in weather and local schedules.</p></article>
-<article class="tourism-guide"><small>Accommodation</small><h3>Choosing where to stay</h3><p>Consider your activities, preferred pace, transport arrangements and the location that best suits your plans.</p></article>
-<article class="tourism-guide"><small>Experiences</small><h3>Plan excursions around your interests</h3><p>Tell us whether you prefer nature, beaches, culture, food or a mix so your enquiry can be more specific.</p></article>
-<article class="tourism-guide"><small>Before departure</small><h3>Prepare your travel details</h3><p>Check entry requirements with official sources and keep your travel dates, accommodation and contact details handy.</p></article>
-</div>
+<section class="tl-section" id="vehicle-enquiry"><div class="container">
+<div class="tl-form-wrap"><div class="tl-form-copy"><span class="tl-kicker">Start an enquiry</span><h2>Tell us about your transport plans.</h2><p>Complete the details and we’ll prepare a WhatsApp message for you to review and send. This form is an enquiry only; no vehicle is reserved until the team confirms availability and arrangements.</p></div>
+<form class="tl-form" data-whatsapp="2399860074">
+<label class="wide">Full name<input name="Full name" autocomplete="name" required minlength="2" placeholder="Your full name"></label>
+<label>WhatsApp / phone<input name="Phone" type="tel" autocomplete="tel" required placeholder="+ country code"></label>
+<label>Email address<input name="Email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Service required<select name="Service" required><option value="">Choose a service</option><option>Tourism vehicle hire</option><option>Airport or local transfer</option><option>Business transport</option><option>Cargo and logistics</option><option>Other transport support</option></select></label>
+<label>Preferred date<input name="Preferred date" type="date"></label>
+<label class="wide">Pickup, destination or cargo details<textarea name="Requirements" required placeholder="Tell us where you need the service, passenger numbers or cargo details, and any other requirements."></textarea></label>
+<button class="btn btn-gold" type="submit">Continue on WhatsApp ↗</button>
+<p class="tl-form-note">Your details are not stored on this website. WhatsApp opens with a message for you to review and send.</p>
+</form></div>
 </div></section>
-<section class="section" id="trip-planner"><div class="container">
-<div class="tourism-planner">
-<div class="tourism-planner-copy"><span class="pill">Personalized trip request</span><h2>Let’s plan your São Tomé experience.</h2><p>Share your travel dates, group size and interests. CODEYSA-STP will receive your request on WhatsApp and can discuss suitable next steps.</p><p><strong>One enquiry can cover:</strong> tours, car hire, airport transfers, accommodation assistance and local experiences.</p></div>
-<form class="tourism-plan-form" data-whatsapp="2399860074">
-<label>Full name<input name="Full name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
-<label>Email address<input type="email" name="Email" autocomplete="email" placeholder="you@example.com"></label>
-<label>WhatsApp / phone<input type="tel" name="Phone" autocomplete="tel" required placeholder="Include country code"></label>
-<label>Country of residence<input name="Country" autocomplete="country-name" placeholder="Your country"></label>
-<label>Preferred arrival date<input type="date" name="Arrival date"></label>
-<label>Preferred departure date<input type="date" name="Departure date"></label>
-<label>Number of travellers<select name="Travellers"><option value="">Select group size</option><option>1 traveller</option><option>2 travellers</option><option>3–4 travellers</option><option>5–7 travellers</option><option>8+ travellers</option></select></label>
-<label>What are you interested in?<select name="Main interest"><option value="">Choose an interest</option><option>Nature and landscapes</option><option>Beaches and coast</option><option>Tours and excursions</option><option>Car hire and transfers</option><option>Accommodation</option><option>Culture and local experiences</option><option>Complete trip planning</option></select></label>
-<label class="wide">Tell us about your trip<textarea name="Trip details" placeholder="Places you hope to visit, activities, budget range or any support you need"></textarea></label>
-<p class="tourism-disclaimer">This is a travel-planning enquiry, not a confirmed booking. Availability, prices and arrangements must be confirmed directly.</p>
-<button class="btn btn-gold" type="submit">Send trip plan on WhatsApp ↗</button>
-</form>
-</div>
-</div></section>
-<section class="partner-directory" id="tourism-partners"><div class="container">
-<div class="section-head"><span class="pill">Local tourism network</span><h2>Connect with local guides and responsible tourism initiatives.</h2><p>Explore public tourism and community resources that can help you plan your stay. CODEYSA-STP can help route your enquiry to the right type of service.</p></div>
-<div class="partner-grid">
-<article class="partner-card"><span class="partner-type">Tourist guide association</span><h3>Associação Guias de São Tomé e Príncipe (AGSTP)</h3><p>Association of local tourist guides, including guides working in Obô Natural Park and responsible tourism routes.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
-<article class="partner-card"><span class="partner-type">Local guide initiative</span><h3>Associação Lussua Local Tour And Guide</h3><p>Local guiding initiative listed in the Monte Café district network. Contact details and current activities should be reconfirmed with the provider.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
-<article class="partner-card"><span class="partner-type">Nature &amp; community</span><h3>Associação Monte Pico</h3><p>Environmental and biodiversity protection initiative based in Monte Café, Mé-Zóchi.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
-<article class="partner-card"><span class="partner-type">Coffee experience</span><h3>CECAFEB</h3><p>Organic coffee producers’ cooperative listed in the Monte Café local network. Ask about current visitor experiences and availability.</p><a href="https://ptrs-st.org/en/agua-grande-me-zochi-district-network/" target="_blank" rel="noopener">View public network profile ↗</a></article>
-<article class="partner-card"><span class="partner-type">Sustainable accommodation</span><h3>PTRS accommodation directory</h3><p>Explore accommodation options presented by the Responsible and Sustainable Tourism Platform.</p><a href="https://ptrs-st.org/en/accommodation/" target="_blank" rel="noopener">Browse accommodation ↗</a></article>
-<article class="partner-card"><span class="partner-type">Tour operators</span><h3>Official tourism operator directory</h3><p>Consult the destination tourism directory for travel agencies and tourism operators in São Tomé and Príncipe.</p><a href="https://visitsaotomeprincipe.st/en/node/37" target="_blank" rel="noopener">Browse tourism agencies ↗</a></article>
-</div>
-<p class="partner-directory-note">Directory information is sourced from public tourism platforms. Listing here does not mean CODEYSA-STP has audited, contracted, endorsed or confirmed availability with any provider. Confirm licences, service details, prices and dates directly before booking.</p>
-
-</div></section><section class="section" id="services"><div class="container">
-<div class="section-head"><span class="pill">Service enquiries</span><h2>Transport and logistics, clearly arranged.</h2><p>Tell us what you need, when you need it and where the service is required. Our team can review your enquiry and confirm the next steps.</p></div>
-<div class="service-grid">
-<article class="service-card" id="vehicle-enquiries"><img src="assets/gallery/1000074185.jpg" alt="Grey passenger vehicle photographed for tourism transport enquiries" loading="lazy"><div class="service-card-body"><span class="pill">Tourism &amp; mobility</span><h3>Vehicle hire enquiries</h3><p>Make an enquiry about passenger transport options for your visit, business trip or local movement.</p><ul><li>Tourism and visitor transport enquiries</li><li>Business and appointment transfers</li><li>Vehicle requirements and date coordination</li></ul><a class="btn btn-gold" href="#check-availability">Check vehicle availability ↓</a></div></article>
-<article class="service-card" id="logistics-enquiries"><img src="assets/gallery/1000073963.jpg" alt="Port container handling equipment at a shipping terminal" loading="lazy"><div class="service-card-body"><span class="pill">Cargo &amp; operations</span><h3>Logistics service enquiries</h3><p>Discuss cargo movement, port-related coordination and logistics requirements for your operation.</p><ul><li>Freight and cargo coordination enquiries</li><li>Port and container handling requirements</li><li>Operational and delivery planning</li></ul><a class="btn btn-gold" href="contact.html?service=Logistics%20Support">Discuss logistics requirements ↗</a></div></article>
+<section class="tl-section soft"><div class="container">
+<div class="tl-heading"><span class="tl-kicker">A closer look</span><h2>Transport and logistics in focus.</h2><p>Explore selected vehicles and logistics photographs from our current gallery.</p></div>
+<div class="tl-gallery">
+<figure><img src="assets/gallery/1000074185.jpg" alt="Passenger SUV" loading="lazy"></figure>
+<figure><img src="assets/gallery/1000074186.jpg" alt="Passenger minivan" loading="lazy"></figure>
+<figure><img src="assets/gallery/1000074030.jpg" alt="Passenger vehicle" loading="lazy"></figure>
+<figure><img src="assets/gallery/1000073963.jpg" alt="Port container equipment" loading="lazy"></figure>
+<figure><img src="assets/gallery/1000073962.jpg" alt="Port logistics equipment" loading="lazy"></figure>
 </div></div></section>
-<section class="section soft"><div class="container">
-<div class="section-head"><span class="pill">Photo collection</span><h2>Vehicles &amp; logistics in focus.</h2><p>Browse the supplied photographs. Select an image to enlarge it, or filter the collection by category.</p></div>
-<div class="gallery-controls" role="group" aria-label="Filter photographs"><button class="gallery-filter" data-filter="all" aria-pressed="true">All photographs</button><button class="gallery-filter" data-filter="vehicles" aria-pressed="false">Tourism vehicles</button><button class="gallery-filter" data-filter="logistics" aria-pressed="false">Port logistics</button></div>
-</div></section>
-<section class="section"><div class="container"><div class="section-head"><span class="pill">How to enquire</span><h2>A straightforward request process.</h2></div><div class="process-grid"><article class="process-step"><b>1</b><h3>Choose a service</h3><p>Select vehicle hire or logistics support and outline your requirement.</p></article><article class="process-step"><b>2</b><h3>Share your details</h3><p>Provide dates, locations, passenger or cargo details and preferred contact information.</p></article><article class="process-step"><b>3</b><h3>Confirm next steps</h3><p>Our team will review your enquiry and respond about availability, scope and arrangements.</p></article></div></div></section>
-<section class="section soft"><div class="container cta-band"><div><h2>Planning a trip or coordinating a shipment?</h2><p>Send CODEYSA-STP your requirements to start a conversation.</p></div><a class="btn btn-gold" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Submit an enquiry ↗</a></div></section>
+<section class="tl-section"><div class="container"><div class="tl-cta"><div><h2>Have a trip or logistics requirement?</h2><p>Tell CODEYSA-STP what you need and start a conversation with our team.</p></div><a class="btn btn-gold" href="contact.html?service=Tourism%20Transport%20%26%20Logistics">Talk to our team ↗</a></div></div></section>
 </main>
-<footer><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>MULTI-SERVICES COMPANY</small></span></a><p>Travel, relocation, business and investment enquiries in São Tomé &amp; Príncipe.</p></div><div><h3>Explore</h3><a href="travel.html">Travel &amp; Visa</a><a href="tourism-logistics.html">Tourism Transport &amp; Logistics</a><a href="investment.html">Business &amp; Investment</a></div><div><h3>Contact</h3><a href="tel:+23998670675">+239 986 706 75</a><a href="mailto:Codeysadenis@gmail.com">Codeysadenis@gmail.com</a></div></div><div class="footer-bottom">© <span data-year></span> CODEYSA-STP</div></div></footer>
-<div class="viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Photograph viewer"><button class="viewer-close" aria-label="Close">×</button><button class="viewer-prev" aria-label="Previous photograph">‹</button><img id="viewer-image" alt=""><button class="viewer-next" aria-label="Next photograph">›</button><div class="viewer-caption" id="viewer-caption"></div></div>
+<footer><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo" src="assets/codeysa-stp-logo.webp" alt="CODEYSA-STP logo"><span class="brand-copy">CODEYSA-STP<small>MULTI-SERVICES COMPANY</small></span></a><p>Travel, relocation, business and investment enquiries in São Tomé &amp; Príncipe.</p></div><div><h3>Explore</h3><a href="travel.html">Travel &amp; Immigration</a><a href="tourism-logistics.html">Tourism &amp; Logistics</a><a href="investment.html">Business &amp; Investment</a></div><div><h3>Contact</h3><a href="tel:+23998670675">+239 986 706 75</a><a href="mailto:Codeysadenis@gmail.com">Codeysadenis@gmail.com</a></div></div><div class="footer-bottom">© <span data-year></span> CODEYSA-STP</div></div></footer>
 <script src="app.js"></script>
-<script>
-(()=>{
-const filters=[...document.querySelectorAll('.gallery-filter')],slides=[...document.querySelectorAll('.carousel-slide')],thumbs=[...document.querySelectorAll('.gallery-thumb')],dots=document.querySelector('.carousel-dots'),counter=document.querySelector('.carousel-counter'),play=document.querySelector('.carousel-play'),stage=document.querySelector('.carousel-stage'),prev=document.querySelector('.carousel-arrow.prev'),next=document.querySelector('.carousel-arrow.next');
-let current=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,touchX=0;
-function visible(){return slides.map((s,i)=>({s,i})).filter(x=>!x.s.hidden)}
-function render(index){const list=visible();if(!list.length)return;current=(index+list.length)%list.length;const chosen=list[current];slides.forEach(s=>{const active=s===chosen.s;s.classList.toggle('is-active',active);s.setAttribute('aria-hidden',String(!active))});thumbs.forEach((t,i)=>t.setAttribute('aria-current',String(slides.indexOf(chosen.s)===i)));[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));counter.textContent=(current+1)+' / '+list.length}
-function rebuild(){const list=visible();dots.replaceChildren();list.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.className='carousel-dot';b.setAttribute('aria-label','Show photograph '+(i+1));b.addEventListener('click',()=>{render(i);restart()});dots.append(b)});render(0)}
-function stop(){if(timer)clearInterval(timer);timer=null}
-function start(){stop();if(!paused&&visible().length>1)timer=setInterval(()=>render(current+1),5000);play.textContent=paused?'Play slideshow':'Pause slideshow';play.setAttribute('aria-pressed',String(paused))}
-function restart(){start()}
-function move(n){render(current+n);restart()}
-filters.forEach(f=>f.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===f)));slides.forEach(s=>s.hidden=f.dataset.filter!=='all'&&s.dataset.category!==f.dataset.filter);thumbs.forEach((t,i)=>t.hidden=slides[i].hidden);rebuild();restart()}));
-prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));thumbs.forEach((t,i)=>t.addEventListener('click',()=>{const list=visible(),position=list.findIndex(x=>x.i===i);if(position>=0){render(position);restart()}}));
-play.addEventListener('click',()=>{paused=!paused;start()});stage.addEventListener('mouseenter',stop);stage.addEventListener('mouseleave',start);stage.addEventListener('focusin',stop);stage.addEventListener('focusout',start);
-stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45)move(dx<0?1:-1)},{passive:true});
-document.addEventListener('keydown',e=>{if(e.target.closest('button')&&['ArrowLeft','ArrowRight'].includes(e.key)){if(e.key==='ArrowLeft')move(-1);else move(1)}});
-document.addEventListener('visibilitychange',()=>document.hidden?stop():start());rebuild();start();
-})();;
-</script>
 </body></html>
