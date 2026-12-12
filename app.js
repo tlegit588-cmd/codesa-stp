@@ -47,7 +47,9 @@ if(!document.querySelector('.floating-whatsapp')){
  const menu=header.querySelector('.nav-links');if(menu)menu.append(tools);else header.append(tools);
  const country=tools.querySelector('#visitor-country');const saved=localStorage.getItem('codesya-country');if(saved&&country.querySelector('option[value="'+saved+'"]'))country.value=saved;country.addEventListener('change',()=>localStorage.setItem('codesya-country',country.value));
  const button=tools.querySelector('.translate-toggle'),panel=tools.querySelector('.google-translate-panel');
- button.addEventListener('click',()=>{const show=panel.hidden;panel.hidden=!show;button.setAttribute('aria-expanded',String(show));if(show&&!window.googleTranslateElementInit){window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'pt,en,fr,es,de,it,nl,sv,ar,zh-CN,ru',autoDisplay:false, layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');if(!document.querySelector('script[data-google-translate]')){const script=document.createElement('script');script.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';script.async=true;script.dataset.googleTranslate='true';document.head.append(script);}}});
- // Request Portuguese on first visit; Google Translate reads this cookie when its widget loads.
+ button.addEventListener('click',()=>{const show=panel.hidden;panel.hidden=!show;button.setAttribute('aria-expanded',String(show));});
+ // Request Portuguese by default and load Google Translate so the preference applies on the first visit.
  if(!document.cookie.split('; ').some(x=>x.startsWith('googtrans='))){document.cookie='googtrans=/en/pt;path=/;max-age=31536000;SameSite=Lax';}
+ window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'pt,en,fr,es,de,it,nl,sv,ar,zh-CN,ru',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+ const translateScript=document.createElement('script');translateScript.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';translateScript.async=true;translateScript.dataset.googleTranslate='true';document.head.append(translateScript);
 })();
